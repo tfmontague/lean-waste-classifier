@@ -7,7 +7,7 @@
 | **Role** | Product manager (solo build with AI assistance) |
 | **Timeline** | December 2026, about one day |
 | **AI technique** | Multimodal extraction, LLM classification and LLM redesign, each with expert review |
-| **Tools** | Claude Haiku 5.5, Python, Streamlit, Mermaid |
+| **Tools** | Claude Haiku 5.5, Python, Streamlit, SVG |
 | **Links** | [Demo](https://lean-waste-classifier.streamlit.app/) · [PRD](prd.md) · [Code](https://github.com/tfmontague/lean-waste-classifier) |
 
 > Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.
@@ -80,7 +80,7 @@ The deciding reason: the redesign is where the value is, and an expert accepting
 Flow: paste or upload → current-state flow colored by waste → waste table with overrides → proposed changes with guardrail flags → accept or reject → future-state flow and before/after.
 
 ![Current state drawn from an uploaded picture of a swimlane map, colored by waste](images/current-state.png)
-*The picture was an invented swimlane drawing. The app read 8 steps and 3 roles and colored each step by its waste.*
+*The picture was an invented swimlane drawing. The app read 8 steps and 3 roles and redrew them as horizontal swimlanes: roles as rows, steps left to right, dashed lines for hand-offs, each step colored by its waste.*
 
 ![Waste table and proposed changes with a guardrail flag](images/waste-analysis.png)
 *Each change names the waste it removes. The guardrail flags step 8, which is both automated and replaced by a new step, so the expert accepts only one.*

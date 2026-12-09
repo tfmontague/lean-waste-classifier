@@ -352,3 +352,97 @@ def mermaid(seq: list, labels: dict | None = None, future: bool = False) -> str:
         if cls:
             lines.append(f"  class s{i} {cls}")
     return "\n".join(lines)
+
+
+# ---------- 7. horizontal swimlane (SVG) ----------
+STATUS_FILL = {"kept": "#E8ECF6", "new": "#2EC4B6"}   # anything else = changed
+CHANGED_FILL = "#BFD7FF"
+
+
+def _x(s: str) -> str:
+    return (str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;"))
+
+
+def _wrap(text: str, width: int = 19, max_lines: int = 4) -> list[str]:
+    words, lines, line = text.split(), [], ""
+    for w in words:
+        if line and len(line) + 1 + len(w) > width:
+            lines.append(line); line = w
+        else:
+            line = f"{line} {w}".strip()
+    lines.append(line)
+    if len(lines) > max_lines:
+        lines = lines[:max_lines]
+        lines[-1] = lines[-1][: width - 1].rstrip() + "…"
+    return lines
+
+
+def swimlane_svg(seq: list, labels: dict | None = None, future: bool = False) -> str:
+    """Roles as horizontal lanes, one column per step, read left to right.
+    Current state: boxes colored by waste, waste named under each box.
+    Future state: boxes colored by change (changed, new, unchanged)."""
+    LANE_LABEL, PAD, COL, BW, BH, LANE_H = 150, 18, 170, 146, 86, 134
+    roles = list(dict.fromkeys(s.get("role") or "Unassigned" for s in seq))
+    W = LANE_LABEL + PAD * 2 + COL * len(seq) - (COL - BW)
+    H = LANE_H * len(roles)
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
+           f'font-family="Figtree, Helvetica, Arial, sans-serif" role="img" aria-label="Swimlane process map">',
+           '<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
+           'orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8492B8"/></marker></defs>',
+           f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="12" fill="#fff" stroke="#E3E8F2"/>']
+    for r, role in enumerate(roles):
+        y = r * LANE_H
+        if r % 2:
+            out.append(f'<rect x="1" y="{y}" width="{W - 2}" height="{LANE_H}" fill="#F7F9FD"/>')
+        if r:
+            out.append(f'<line x1="1" y1="{y}" x2="{W - 1}" y2="{y}" stroke="#E3E8F2"/>')
+        for k, ln in enumerate(_wrap(role.upper(), 17, 3)):
+            out.append(f'<text x="14" y="{y + LANE_H / 2 + 4 + (k - 0.5 * (len(_wrap(role.upper(), 17, 3)) - 1)) * 14}" '
+                       f'font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1" fill="#2F66E6">{_x(ln)}</text>')
+    out.append(f'<line x1="{LANE_LABEL}" y1="1" x2="{LANE_LABEL}" y2="{H - 1}" stroke="#E3E8F2"/>')
+
+    pos = []
+    for i, s in enumerate(seq):
+        lane = roles.index(s.get("role") or "Unassigned")
+        x = LANE_LABEL + PAD + i * COL
+        y = lane * LANE_H + (LANE_H - BH) / 2 - 8
+        pos.append((x, y))
+    # connectors first, so boxes sit on top
+    for i in range(len(seq) - 1):
+        (x1, y1), (x2, y2) = pos[i], pos[i + 1]
+        a, b = (x1 + BW, y1 + BH / 2), (x2, y2 + BH / 2)
+        if a[1] == b[1]:
+            out.append(f'<line x1="{a[0]}" y1="{a[1]}" x2="{b[0] - 1}" y2="{b[1]}" stroke="#8492B8" stroke-width="1.4" marker-end="url(#arr)"/>')
+        else:
+            xm = a[0] + (COL - BW) / 2
+            out.append(f'<path d="M{a[0]},{a[1]} H{xm} V{b[1]} H{b[0] - 1}" fill="none" stroke="#8492B8" stroke-width="1.4" '
+                       f'stroke-dasharray="4 3" marker-end="url(#arr)"/>')
+    for i, s in enumerate(seq):
+        x, y = pos[i]
+        if future:
+            st_ = s.get("status", "kept")
+            fill = STATUS_FILL.get(st_, CHANGED_FILL)
+            note = {"kept": "", "new": "new step"}.get(st_, st_)
+            note_col = "#5B6785"
+        else:
+            lab = (labels or {}).get(s.get("n"), "")
+            fill = WASTE_COLORS.get(lab, "#fff")
+            note = lab
+            note_col = "#B7791F" if lab == "Waiting" else "#5B6785"
+        stroke = "#5B6785"
+        if s.get("kind") == "decision":
+            c = 12
+            out.append(f'<polygon points="{x + c},{y} {x + BW - c},{y} {x + BW},{y + BH / 2} {x + BW - c},{y + BH} '
+                       f'{x + c},{y + BH} {x},{y + BH / 2}" fill="{fill}" stroke="{stroke}" stroke-width="1"/>')
+        else:
+            out.append(f'<rect x="{x}" y="{y}" width="{BW}" height="{BH}" rx="8" fill="{fill}" stroke="{stroke}" stroke-width="1"/>')
+        num = s["n"] if "n" in s and not future else i + 1
+        lines = _wrap(f"{num}. {s['text']}", 23 if s.get("kind") != "decision" else 19, 5)
+        top = y + BH / 2 - (len(lines) - 1) * 7 + 4
+        out.append(f'<text text-anchor="middle" font-size="11.5" fill="#081026">' + "".join(
+            f'<tspan x="{x + BW / 2}" y="{top + k * 14}">{_x(ln)}</tspan>' for k, ln in enumerate(lines)) + "</text>")
+        if note:
+            out.append(f'<text x="{x + BW / 2}" y="{y + BH + 15}" text-anchor="middle" font-family="IBM Plex Mono, monospace" '
+                       f'font-size="10.5" fill="{note_col}">{_x(note)}</text>')
+    out.append("</svg>")
+    return "".join(out)

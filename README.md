@@ -16,7 +16,7 @@ From current state to future state, with a Lean expert deciding at every step. P
 | Stage | What happens | Where |
 | --- | --- | --- |
 | Read | Text, .docx, PDF or image in. A pasted list keeps its exact text and order (code), and the model only adds the role and decision points. Prose, PDFs and pictures go through full extraction. | `process.py` `extract()` |
-| Current state | Swimlane-style flowchart (Mermaid), colored by waste | `process.py` `mermaid()` |
+| Current state | Horizontal swimlane map (SVG): roles as rows, steps left to right, hand-offs dashed, colored by waste | `process.py` `swimlane_svg()` |
 | Waste | One label per step, with runner-up, confidence, rationale and countermeasure | `classifier.py` |
 | Future state | A proposed change per step (keep, remove, simplify, automate, combine, move) plus up to 3 new steps, each tied to the waste it removes | `process.py` `propose_future_state()` |
 | Guardrails | Rule-based checks: no value-adding step removed, every change tied to its own waste, no change without new wording, no step both changed and replaced | `process.py` `guardrails()` |

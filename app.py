@@ -13,11 +13,10 @@ from pathlib import Path
 
 import pandas as pd
 import streamlit as st
-import streamlit.components.v1 as components
 
 from classifier import LABELS, classify, format_steps
 from process import (MAX_TEXT_CHARS, WASTE_COLORS, apply_changes, extract, guardrails, handoffs, mermaid,
-                     propose_future_state, read_upload)
+                     propose_future_state, read_upload, swimlane_svg)
 
 DISCLAIMER = ("Independent portfolio project built with synthetic data. "
               "Not affiliated with or endorsed by any employer or client.")
@@ -42,19 +41,19 @@ def load_demo():
     return out
 
 
-def show_flow(code: str, height: int):
-    """Render Mermaid in an iframe. The diagram text is HTML-escaped and Mermaid runs
-    in strict security mode, so model output can't inject markup or script."""
-    page = (
-        f'<pre class="mermaid" style="background:#fff;margin:0">{html.escape(code)}</pre>'
-        '<script src="app/static/mermaid.min.js"></script>'
-        '<script>if(!window.mermaid){document.write(\'<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"><\\/script>\')}</script>'
-        '<script>mermaid.initialize({startOnLoad:true,securityLevel:"strict",theme:"base",'
-        'flowchart:{htmlLabels:true,wrappingWidth:400}});</script>')
+def show_flow(svg: str, key: str):
+    """Horizontal swimlane drawn as SVG (all step text XML-escaped, no script), shown in a
+    sandboxed frame that scrolls sideways on narrow screens."""
+    import re
+    h = int(float(re.search(r'height="([\d.]+)"', svg).group(1)))
+    page = ('<html><body style="margin:0;background:transparent">'
+            f'<div style="overflow-x:auto;padding-bottom:4px">{svg}</div></body></html>')
     if hasattr(st, "iframe"):
-        st.iframe(page, height=height)
+        st.iframe(page, height=h + 34)
     else:  # older Streamlit
-        components.html(page, height=height, scrolling=True)
+        import streamlit.components.v1 as components
+        components.html(page, height=h + 34, scrolling=True)
+    st.download_button("Download diagram (SVG)", svg, file_name=f"{key}.svg", mime="image/svg+xml", key=f"svg-{key}")
 
 
 def legend():
@@ -72,7 +71,7 @@ def run(key: str, steps: list, ai_labels: list, proposal: dict | None, source_pr
     if source_preview:
         source_preview()
     st.caption(f"{len(steps)} steps, {handoffs(steps)} hand-offs between people. "
-               "Colors show the waste in each step (step 2).")
+               "Read left to right; dashed lines are hand-offs between roles. Colors show the waste in each step.")
     flow_slot = st.container()
 
     # ---- 2. waste analysis (expert can override) ----
@@ -98,7 +97,7 @@ def run(key: str, steps: list, ai_labels: list, proposal: dict | None, source_pr
     over = edited[edited["Expert label"] != edited["AI label"]]
     with flow_slot:
         legend()
-        show_flow(mermaid(steps, labels), height=min(1900, 220 + 150 * len(steps)))
+        show_flow(swimlane_svg(steps, labels), f"current-state-{key}")
     c1, c2, c3 = st.columns(3)
     c1.metric("Value-adding steps", f"{sum(l == 'Value-adding' for l in labels.values())} of {len(steps)}")
     c2.metric("Steps with waste", sum(l != "Value-adding" for l in labels.values()))
@@ -175,8 +174,9 @@ def run(key: str, steps: list, ai_labels: list, proposal: dict | None, source_pr
     k1.metric("Steps", len(fut), delta=len(fut) - len(steps), delta_color="inverse")
     k2.metric("Hand-offs between people", handoffs(fut), delta=handoffs(fut) - handoffs(steps), delta_color="inverse")
     k3.metric("Changes accepted", f"{len(accepted)} of {total}")
-    st.caption("Blue: changed · Teal: new · Grey: unchanged. Rejected or undecided changes leave the current step as it is.")
-    show_flow(mermaid(fut, future=True), height=min(1900, 220 + 150 * len(fut)))
+    st.caption("Blue: changed · Teal: new · Grey: unchanged · Dashed line: hand-off between roles. "
+               "Rejected or undecided changes leave the current step as it is.")
+    show_flow(swimlane_svg(fut, future=True), f"future-state-{key}")
 
     md = ["# Lean waste analysis", "", f"> {DISCLAIMER}", "", "## Current state", "",
           "| # | Role | Step | Waste (expert) |", "| --- | --- | --- | --- |"]
