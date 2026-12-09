@@ -25,7 +25,7 @@ HERE = Path(__file__).parent
 ACTION_WORD = {"keep": "Keep", "remove": "Remove", "simplify": "Simplify", "automate": "Automate",
                "combine": "Combine", "move": "Move to another role"}
 
-st.set_page_config(page_title="Lean Waste Analyzer", layout="wide")
+st.set_page_config(page_title="Lean Waste Analyzer", page_icon=str(Path(__file__).parent / "static" / "favicon.png"), layout="wide")
 
 
 @st.cache_data
