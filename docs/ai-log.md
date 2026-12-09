@@ -5,6 +5,7 @@
 ## Waste labels (v1 → v2)
 - Claude drafted five invented process maps (57 steps); the answer key marks a defensible second label where Lean practitioners could disagree. Held-out maps were written before the first prompt ran.
 - v1 matched 34/37 labels but never used "low" confidence and gave one wrong label "high". v2 added a runner-up label and defined confidence by the runner-up: 36/37 (held-out 19/20 → 20/20), but calibration didn't improve. Reported as open.
+- Repeat runs (3 each) later showed the 34 → 36 "gain" was run-to-run variation: v1 averages 34.3 and v2 34.7 on the original maps, and 19.7 vs 18.7 held-out. v2 stays for the runner-up label, not accuracy.
 
 ## From classifier to analyzer (v3)
 - Discovery input (my own practice, and the Lean6 Studio demo I built earlier): a waste label is a diagnosis, but a Kaizen team needs the future state. Scope added: paste or upload (text, Word, PDF, picture), current-state flow, waste overlay, proposed future state with accept/reject.

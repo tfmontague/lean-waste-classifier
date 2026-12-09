@@ -110,7 +110,7 @@ In a Kaizen event, a team maps the current state, finds the waste in each step a
 | --- | --- | --- | --- |
 | North star | Kaizen session time before future-state design starts | About half the session (estimate) | Under 20% |
 | Adoption | Kaizen events that start from an analyzed map | 0% | 50% in pilot |
-| AI quality | Held-out label exact match | v1: 19 of 20 (evaluation) | ≥ 90%; v2: 20 of 20 |
+| AI quality | Held-out label exact match | v1: 19.7 of 20 average (evaluation, 3 runs) | ≥ 90%; v2: 18.7 of 20 average |
 | AI quality | Pasted lists extracted exactly | Pipeline v1: 0 of 5 (evaluation) | 100%; v3: 5 of 5 |
 | AI quality | Inputs passing all guardrails | Pipeline v1: 1 of 7 (evaluation) | Rising each release; v3: 5 of 7 |
 | Guardrail | Value-adding steps removed | 0 (evaluation) | Always 0 |
@@ -160,12 +160,12 @@ In a Kaizen event, a team maps the current state, finds the waste in each step a
 | Version | Date | Change | Evidence | Result |
 | --- | --- | --- | --- | --- |
 | Labels v1 | Dec 9, 2026 | Waste definitions prompt | 34 of 37; never "low"; a miss at "high" | Accurate, poorly calibrated |
-| Labels v2 | Dec 9, 2026 | Runner-up label; confidence defined by runner-up | 36 of 37; held-out 20 of 20; calibration unchanged | Adopted |
+| Labels v2 | Dec 9, 2026 | Runner-up label; confidence defined by runner-up | First run 36 of 37, held-out 20 of 20; 3 runs each show no accuracy difference from v1; calibration unchanged | Adopted for the runner-up label |
 | Pipeline v1 | Dec 9, 2026 | Extraction, flows, future state | Guardrails passed, but manual review found invented steps, changes with no wording, duplicates | Added 3 checks: 1 of 7 inputs pass |
 | Pipeline v2 | Dec 9, 2026 | Stricter extraction and future-state prompts | Model still reordered pasted lists (partial run) | Prompt alone not enough |
 | Pipeline v3 | Dec 9, 2026 | Code keeps pasted lists; model adds roles only | Extraction 5 of 5 exact; 5 of 7 pass all checks; 0 value-adding removed | Adopted; 2 flags shown to expert |
 
-All results are evaluations on invented processes, one run per version.
+All results are evaluations on invented processes. Label results were repeated 3 times per version in the Responsible AI Evaluation Kit; pipeline results are one run per version.
 
 ## 19. Appendix
 

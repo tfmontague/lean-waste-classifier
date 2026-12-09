@@ -16,7 +16,7 @@
 
 - **Problem:** in a Kaizen event, redrawing the current state and labeling each step's waste can take half the session, before anyone designs the future state.
 - **Solution:** paste steps or upload a document or picture of the map. The app draws the flow, labels the waste in every step and proposes a future state with each change tied to the waste it removes. The expert overrides labels and accepts or rejects every change.
-- **Result (evaluation on invented processes):** waste labels matched an answer key on 20 of 20 held-out steps. The full pipeline went from passing 1 of 7 inputs to 5 of 7, after moving step extraction from the model to code. No proposal removed a value-adding step.
+- **Result (evaluation on invented processes):** waste labels matched an answer key on about 19 of 20 held-out steps (3 runs). The full pipeline went from passing 1 of 7 inputs to 5 of 7, after moving step extraction from the model to code. No proposal removed a value-adding step.
 
 ## Discover & Define
 
@@ -114,11 +114,18 @@ flowchart LR
 
 | Evaluation results | v1 | Latest |
 | --- | --- | --- |
-| Labels, exact match (original 37 steps) | 34 | 36 (v2) |
-| Labels, exact match (held-out 20 steps) | 19 | 20 (v2) |
+| Labels, exact match (original 37 steps), first run | 34 | 36 (v2) |
+| Labels, exact match (held-out 20 steps), first run | 19 | 20 (v2) |
 | Pasted lists extracted exactly | 0 of 5 | 5 of 5 (pipeline v3) |
 | Inputs passing all guardrails | 1 of 7 | 5 of 7 (pipeline v3) |
 | Value-adding steps removed | 0 | 0 |
+
+**Repeat runs of the labels (from the Responsible AI Evaluation Kit).** The first runs suggested v2 labeled better than v1. Three runs each say otherwise: the difference is within run-to-run variation, so v2 is kept for its runner-up label, not for accuracy.
+
+| Prompt (3 runs each) | Exact match, original 37 steps | Exact match, held-out 20 steps | Incl. a defensible 2nd label |
+| --- | --- | --- | --- |
+| Labels v1 | 34 to 35 (average 34.3) | 19 to 20 (average 19.7) | 36 to 37 of 37; 20 of 20 |
+| Labels v2 | 34 to 35 (average 34.7) | 18 to 19 (average 18.7) | 37 of 37; 20 of 20 |
 
 ## Launch
 
@@ -151,7 +158,7 @@ Model card: see the Responsible AI Evaluation Kit.
 
 | Version | What changed | Why (evidence) | Result |
 | --- | --- | --- | --- |
-| Labels v2 | Runner-up label; confidence tied to it | v1 never said "low" | 36 of 37; held-out 20 of 20; calibration still open |
+| Labels v2 | Runner-up label; confidence tied to it | v1 never said "low" | First run 36 of 37, held-out 20 of 20; 3 runs show no real accuracy change; calibration still open |
 | Pipeline v1 | Extraction, flows, future state | New scope | Guardrails passed, but reading the outputs found invented steps and duplicates. Added 3 checks: 1 of 7 pass |
 | Pipeline v2 | Stricter prompts | v1 errors | Model still reordered lists "logically" |
 | Pipeline v3 | Code keeps pasted lists; model only adds roles | Prompts couldn't guarantee fidelity | Lists 5 of 5 exact; 5 of 7 pass; 2 flagged to the expert |

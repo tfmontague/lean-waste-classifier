@@ -24,7 +24,7 @@ From current state to future state, with a Lean expert deciding at every step. P
 
 ## Results (evaluation on invented processes)
 
-**Waste labels**, exact match against an answer key:
+**Waste labels**, exact match against an answer key (first run per version):
 
 | Run | Exact match | Incl. a defensible 2nd label |
 | --- | --- | --- |
@@ -40,7 +40,14 @@ From current state to future state, with a Lean expert deciding at every step. P
 | v1 (model extracts and rewrites) | 0 of 5 | 1 of 7 |
 | v3 (code keeps the list; model adds roles) | 5 of 5 | 5 of 7 |
 
-One run per version. The two v3 inputs that fail are flagged in the app for the expert (a step both automated and replaced by a new step).
+Repeat runs (3 each, in the [Responsible AI Evaluation Kit](https://github.com/tfmontague/responsible-ai-kit)) show the label difference between v1 and v2 is within run-to-run variation:
+
+| Prompt (3 runs each) | Exact match, original 37 steps | Exact match, held-out 20 steps | Incl. a defensible 2nd label |
+| --- | --- | --- | --- |
+| Labels v1 | 34 to 35 (average 34.3) | 19 to 20 (average 19.7) | 36 to 37 of 37; 20 of 20 |
+| Labels v2 | 34 to 35 (average 34.7) | 18 to 19 (average 18.7) | 37 of 37; 20 of 20 |
+
+Pipeline: one run per version. The two v3 inputs that fail are flagged in the app for the expert (a step both automated and replaced by a new step).
 
 ## Run it
 
