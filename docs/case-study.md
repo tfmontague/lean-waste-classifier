@@ -20,12 +20,17 @@
 
 ## Roadmap highlights
 
-- **Discover & Define:** Kaizen teams spend half a session redrawing and labeling the current state. The first version stopped at waste labels, but the team needs the future state.
-- **Decide:** Current state, waste and future state, with the expert deciding at each stage, beat labels alone and a fully automatic redesign.
-- **Develop:** Paste or upload text, a PDF or a picture: the app draws horizontal swimlanes, labels each step's waste and proposes changes tied to the waste they remove.
-- **Launch:** A one-quarter pilot preparing Kaizen events, gated on low extraction errors and an accept rate above 50%.
-- **Measure:** About 94% of held-out labels matched the answer key, 5 of 7 inputs passed every guardrail, and no value-adding step was ever removed (evaluation).
-- **Iterate:** Automated checks passed while the model was inventing steps; moving list handling from the model into code made extraction exact on 5 of 5 lists.
+The project began in **Discover & Define**, where I saw that Kaizen teams spend half a session redrawing and labeling the current state. The first version stopped at waste labels, but a team needs the future state.
+
+In the **Decide** phase, a flow from current state to waste to future state, with the expert deciding at each stage, beat labels alone and a fully automatic redesign.
+
+During **Develop**, I built an app that takes pasted text, a PDF or a picture, draws horizontal swimlanes, labels each step's waste and proposes changes tied to the waste they remove.
+
+For **Launch**, the plan is a one-quarter pilot preparing Kaizen events, gated on low extraction errors and an accept rate above 50%.
+
+When it came to **Measure**, about 94% of held-out labels matched the answer key, 5 of 7 inputs passed every guardrail, and no value-adding step was ever removed (evaluation).
+
+Finally, in **Iterate**, the automated checks passed while the model was inventing steps. Moving list handling from the model into code made extraction exact on 5 of 5 lists.
 
 ## Discover & Define
 
