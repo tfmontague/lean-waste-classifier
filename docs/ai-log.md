@@ -2,8 +2,12 @@
 
 > Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.
 
-- **Discover & Define:** the label set is the standard 8 Lean wastes plus Value-adding. Claude drafted five invented process maps (57 steps); the answer key marks a defensible second label where Lean practitioners could disagree. Held-out maps were written before the first prompt ran.
-- **Develop:** forced tool call for structured labels. One v2 run returned the steps as malformed JSON text, so the call now retries once on a malformed response.
-- **Measure:** v1 matched 34/37 labels, but never used "low" confidence and gave one wrong label "high".
-- **Iterate:** v2 asked for a runner-up label and defined confidence by how plausible the runner-up is, plus the textbook confusable pairs. Accuracy rose to 36/37 (held-out 19/20 → 20/20), but calibration didn't improve: v2 still never used "low", and its one miss was "high".
-- **Override:** I didn't claim the calibration fix worked. The case study reports it as an open problem.
+## Waste labels (v1 → v2)
+- Claude drafted five invented process maps (57 steps); the answer key marks a defensible second label where Lean practitioners could disagree. Held-out maps were written before the first prompt ran.
+- v1 matched 34/37 labels but never used "low" confidence and gave one wrong label "high". v2 added a runner-up label and defined confidence by the runner-up: 36/37 (held-out 19/20 → 20/20), but calibration didn't improve. Reported as open.
+
+## From classifier to analyzer (v3)
+- Discovery input (my own practice, and the Lean6 Studio demo I built earlier): a waste label is a diagnosis, but a Kaizen team needs the future state. Scope added: paste or upload (text, Word, PDF, picture), current-state flow, waste overlay, proposed future state with accept/reject.
+- First pipeline run: the guardrails passed every input, but reading the outputs showed what they missed: extraction turned a 12-step list into 17 steps (inventing a check), "automate" changes came with no new wording, and new steps duplicated changed steps. I added three checks; v1 then passed 1 of 7 inputs.
+- Prompt-only fix (v2) didn't hold: the model still reordered steps "logically". v3 moved the job to code: a pasted list keeps its exact text and order, and the model only adds roles. Extraction became exact on 5 of 5 text maps; 5 of 7 inputs pass every check, and the other 2 are flagged to the expert.
+- Lesson: let code do what code can guarantee, and use the model where judgment is needed.

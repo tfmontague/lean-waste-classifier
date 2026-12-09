@@ -99,7 +99,7 @@ def format_steps(steps: list) -> str:
     return "\n".join(f"{s['n']}. {s['text']}" for s in steps)
 
 
-def classify(client, text: str, version: str = "v1", model: str = LIVE_MODEL, attempts: int = 2) -> dict:
+def classify(client, text: str, version: str = "v1", model: str = LIVE_MODEL, attempts: int = 3) -> dict:
     """One call; retried once if the tool output comes back malformed."""
     for attempt in range(attempts):
         resp = client.messages.create(

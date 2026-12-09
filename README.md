@@ -1,35 +1,46 @@
-# Lean Waste Classifier
+# Lean Waste Analyzer
 
-Paste the steps of a process map. Each step is tagged with one of the 8 Lean wastes or Value-adding, with a confidence, a rationale and a countermeasure. The process improvement expert accepts or overrides every label, and overrides are logged.
+From current state to future state, with a Lean expert deciding at every step. Paste the steps of a process, or upload a document or a picture of the process map. The app draws the current-state flow, labels the waste in every step (one of the 8 Lean wastes or Value-adding) and proposes a future state. The expert overrides any label and accepts or rejects every proposed change; the future-state flow is built from accepted changes only.
 
 > Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.
 
 | | |
 | --- | --- |
-| **AI technique** | LLM classification with human review |
+| **AI technique** | Multimodal extraction, LLM classification and LLM redesign, each with expert review |
 | **Demo** | Instant demo on the [portfolio](https://portfolio.lean6.org/projects.html) · Streamlit app (demo + capped live mode) |
 | **Case study** | [docs/case-study.md](docs/case-study.md) |
 | **PRD** | [docs/prd.md](docs/prd.md) |
 
-Labels: Defects, Overproduction, Waiting, Non-utilized talent, Transportation, Inventory, Motion, Extra-processing, Value-adding.
-
 ## How it works
 
-- `classifier.py`: label definitions, prompts (v1, v2) and the `submit_labels` tool schema. v2 also returns a runner-up label.
-- `data/make_process_maps.py`: five invented process maps (57 steps) with an answer key. Two maps are held out and were written before any prompt tuning.
-- `evaluate.py`: exact-match scoring against the key, accuracy by confidence level, and every miss.
-- `app.py`: Streamlit app with an editable Expert label column, override log, waste summary and Markdown/CSV export. Demo mode uses saved results; live mode allows 5 runs per session.
+| Stage | What happens | Where |
+| --- | --- | --- |
+| Read | Text, .docx, PDF or image in. A pasted list keeps its exact text and order (code), and the model only adds the role and decision points. Prose, PDFs and pictures go through full extraction. | `process.py` `extract()` |
+| Current state | Swimlane-style flowchart (Mermaid), colored by waste | `process.py` `mermaid()` |
+| Waste | One label per step, with runner-up, confidence, rationale and countermeasure | `classifier.py` |
+| Future state | A proposed change per step (keep, remove, simplify, automate, combine, move) plus up to 3 new steps, each tied to the waste it removes | `process.py` `propose_future_state()` |
+| Guardrails | Rule-based checks: no value-adding step removed, every change tied to its own waste, no change without new wording, no step both changed and replaced | `process.py` `guardrails()` |
+| Decide | The expert accepts or rejects each change; the future flow uses accepted changes only | `app.py` |
 
-## Results (evaluation on invented process maps)
+## Results (evaluation on invented processes)
 
-| Run | Exact match | Incl. a defensible second label | Misses flagged medium/low |
-| --- | --- | --- | --- |
-| v1, original 3 maps | 34 of 37 | 36 of 37 | 2 of 3 |
-| v2, original 3 maps | 36 of 37 | 37 of 37 | 0 of 1 |
-| v1, 2 held-out maps | 19 of 20 | 20 of 20 | 1 of 1 |
-| v2, 2 held-out maps | 20 of 20 | 20 of 20 | none missed |
+**Waste labels**, exact match against an answer key:
 
-Single run per version on a small, fairly clear-cut test set; see the case study for what these numbers can and can't show.
+| Run | Exact match | Incl. a defensible 2nd label |
+| --- | --- | --- |
+| v1, original 3 maps | 34 of 37 | 36 of 37 |
+| v2, original 3 maps | 36 of 37 | 37 of 37 |
+| v1, 2 held-out maps | 19 of 20 | 20 of 20 |
+| v2, 2 held-out maps | 20 of 20 | 20 of 20 |
+
+**Full pipeline**, rule-based checks on 7 inputs (5 text maps, 1 picture, 1 PDF):
+
+| Run | Text maps extracted exactly | Inputs passing all checks |
+| --- | --- | --- |
+| v1 (model extracts and rewrites) | 0 of 5 | 1 of 7 |
+| v3 (code keeps the list; model adds roles) | 5 of 5 | 5 of 7 |
+
+One run per version. The two v3 inputs that fail are flagged in the app for the expert (a step both automated and replaced by a new step).
 
 ## Run it
 
@@ -37,6 +48,7 @@ Single run per version on a small, fairly clear-cut test set; see the case study
 pip install -r requirements.txt
 # put ANTHROPIC_API_KEY = "..." in .streamlit/secrets.toml (git-ignored)
 python data/make_process_maps.py
-python evaluate.py v2            # or: python evaluate.py v2 holdout
+python evaluate.py v2            # waste labels; add "holdout" for held-out maps
+python run_pipeline.py v3        # full pipeline on maps + sample uploads in data/samples
 streamlit run app.py
 ```

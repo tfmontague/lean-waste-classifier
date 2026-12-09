@@ -1,5 +1,5 @@
 {
- "note": "Evaluation results on invented process maps. Exact match against the answer key; 'acceptable' also counts a defensible second label. Single run per version.",
+ "note": "Evaluation results on invented processes. Waste labels: exact match against the answer key, one run per version. Pipeline: rule-based checks on 7 inputs (5 text maps, 1 picture, 1 PDF), one run per version.",
  "runs": [
   {
    "run": "v1, original 3 maps",
@@ -40,6 +40,26 @@
    "misses": 0,
    "misses_flagged": 0,
    "low_used": 0
+  }
+ ],
+ "pipeline": [
+  {
+   "Run": "Pipeline v1 (model extracts and rewrites steps)",
+   "Text maps extracted exactly": "0 of 5",
+   "Inputs passing all checks": "1 of 7",
+   "Value-adding steps removed": 0,
+   "Changes with no new wording": 6,
+   "Steps changed and also replaced": 9,
+   "People hand-offs, all accepted": "46 \u2192 19"
+  },
+  {
+   "Run": "Pipeline v3 (code keeps the list; model adds roles)",
+   "Text maps extracted exactly": "5 of 5",
+   "Inputs passing all checks": "5 of 7",
+   "Value-adding steps removed": 0,
+   "Changes with no new wording": 0,
+   "Steps changed and also replaced": 2,
+   "People hand-offs, all accepted": "52 \u2192 25"
   }
  ]
 }

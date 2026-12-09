@@ -1,163 +1,279 @@
-"""Lean Waste Classifier: Streamlit demo.
+"""Lean Waste Analyzer: current state → waste → future state, with an expert deciding.
 
-Paste process steps; each is tagged with one of the 8 Lean wastes or
-Value-adding, with a confidence, rationale and countermeasure. The expert
-accepts or overrides every label; overrides are logged.
+Paste steps or upload a file (text, Word, PDF or a picture of a process map).
+The app draws the current-state flow, labels the waste in every step, and
+proposes a future state. The expert overrides labels and accepts or rejects
+every proposed change; the future-state flow is built from accepted changes only.
 Demo mode uses saved results (no API calls). Live mode is capped per session.
 Run locally:  streamlit run app.py
 """
+import html
 import json
-from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 
-from classifier import LABELS, MAX_INPUT_CHARS, classify, format_steps
+from classifier import LABELS, classify, format_steps
+from process import (MAX_TEXT_CHARS, WASTE_COLORS, apply_changes, extract, guardrails, handoffs, mermaid,
+                     propose_future_state, read_upload)
 
 DISCLAIMER = ("Independent portfolio project built with synthetic data. "
               "Not affiliated with or endorsed by any employer or client.")
 LIVE_CAP = 5
 HERE = Path(__file__).parent
+ACTION_WORD = {"keep": "Keep", "remove": "Remove", "simplify": "Simplify", "automate": "Automate",
+               "combine": "Combine", "move": "Move to another role"}
 
-st.set_page_config(page_title="Lean Waste Classifier", layout="wide")
+st.set_page_config(page_title="Lean Waste Analyzer", layout="wide")
 
 
 @st.cache_data
 def load_demo():
-    maps = [m for m in json.loads((HERE / "data/process_maps.json").read_text())["maps"] if not m["heldout"]]
-    runs = json.loads((HERE / "data/eval_v2.json").read_text())["runs"]
-    return [{"name": m["name"], "steps": m["steps"], "result": r["result"]} for m, r in zip(maps, runs)]
+    res = json.loads((HERE / "data/pipeline_v3.json").read_text())["results"]
+    keep = ["checkin", "invoice", "onboarding", "purchase-request-map", "vendor-setup-sop"]
+    out = []
+    for k in keep:
+        r = next(x for x in res if x["id"] == k)
+        name = {"purchase-request-map": "Equipment purchase request (uploaded picture)",
+                "vendor-setup-sop": "New vendor setup (uploaded PDF)"}.get(k, r["name"])
+        out.append({**r, "name": name})
+    return out
 
 
-def parse_steps(text):
-    steps = []
-    for line in text.splitlines():
-        line = line.strip().lstrip("-*•").strip()
-        if not line:
-            continue
-        head, _, rest = line.partition(".")
-        txt = rest.strip() if head.strip().isdigit() and rest.strip() else line
-        steps.append({"n": len(steps) + 1, "text": txt})
-    return steps
+def show_flow(code: str, height: int):
+    """Render Mermaid in an iframe. The diagram text is HTML-escaped and Mermaid runs
+    in strict security mode, so model output can't inject markup or script."""
+    page = (
+        f'<pre class="mermaid" style="background:#fff;margin:0">{html.escape(code)}</pre>'
+        '<script src="/app/static/mermaid.min.js"></script><script>'
+        'mermaid.initialize({startOnLoad:true,securityLevel:"strict",theme:"base",'
+        'flowchart:{htmlLabels:true,wrappingWidth:400}});</script>')
+    if hasattr(st, "iframe"):
+        st.iframe(page, height=height)
+    else:  # older Streamlit
+        components.html(page, height=height, scrolling=True)
 
 
-def review(name, steps, result, key):
-    got = {s["n"]: s for s in result["steps"]}
-    df = pd.DataFrame([{
-        "#": st_["n"], "Step": st_["text"],
-        "AI label": got.get(st_["n"], {}).get("label", ""),
-        "Confidence": got.get(st_["n"], {}).get("confidence", ""),
-        "Runner-up": got.get(st_["n"], {}).get("runner_up", ""),
-        "Expert label": got.get(st_["n"], {}).get("label", LABELS[-1]),
-        "Expert note": "",
-        "Rationale": got.get(st_["n"], {}).get("rationale", ""),
-        "Countermeasure": got.get(st_["n"], {}).get("countermeasure", ""),
-    } for st_ in steps])
+def legend():
+    chips = "".join(f'<span style="background:{c};color:#081026;padding:2px 8px;border-radius:4px;margin:0 6px 6px 0;'
+                    f'display:inline-block;font-size:12px">{w}</span>' for w, c in WASTE_COLORS.items())
+    st.markdown(chips, unsafe_allow_html=True)
+
+
+def run(key: str, steps: list, ai_labels: list, proposal: dict | None, source_preview=None, live=False):
+    ss = st.session_state
+    got = {l["n"]: l for l in ai_labels}
+
+    # ---- 1. current state ----
+    st.header("1 · Current state")
+    if source_preview:
+        source_preview()
+    st.caption(f"{len(steps)} steps, {handoffs(steps)} hand-offs between people. "
+               "Colors show the waste in each step (step 2).")
+    flow_slot = st.container()
+
+    # ---- 2. waste analysis (expert can override) ----
+    df = pd.DataFrame([{"#": s["n"], "Step": s["text"], "Role": s.get("role", ""),
+                        "AI label": got.get(s["n"], {}).get("label", ""),
+                        "Confidence": got.get(s["n"], {}).get("confidence", ""),
+                        "Runner-up": got.get(s["n"], {}).get("runner_up", ""),
+                        "Expert label": got.get(s["n"], {}).get("label", "Value-adding"), "Expert note": "",
+                        "Rationale": got.get(s["n"], {}).get("rationale", ""),
+                        "Countermeasure": got.get(s["n"], {}).get("countermeasure", "")} for s in steps])
+    st.header("2 · Waste analysis")
     flagged = (df["Confidence"] != "high").sum()
-    st.markdown(f"**{len(df)} steps labeled.** {flagged} {'is' if flagged == 1 else 'are'} medium or low "
-                "confidence: check those first. Change **Expert label** to override; every change is logged.")
+    st.markdown(f"{flagged} label{'s are' if flagged != 1 else ' is'} medium or low confidence: check those first. "
+                "Change **Expert label** to override; every change is logged.")
     edited = st.data_editor(
         df, key=f"ed-{key}", hide_index=True, width="stretch",
-        disabled=["#", "Step", "AI label", "Confidence", "Runner-up", "Rationale", "Countermeasure"],
-        column_config={
-            "Step": st.column_config.TextColumn(width="large"),
-            "Expert label": st.column_config.SelectboxColumn(options=LABELS, required=True),
-            "Expert note": st.column_config.TextColumn(help="Why you overrode the label (optional)"),
-            "Rationale": st.column_config.TextColumn(width="large"),
-            "Countermeasure": st.column_config.TextColumn(width="large"),
-        })
+        disabled=["#", "Step", "Role", "AI label", "Confidence", "Runner-up", "Rationale", "Countermeasure"],
+        column_config={"Step": st.column_config.TextColumn(width="large"),
+                       "Expert label": st.column_config.SelectboxColumn(options=LABELS, required=True),
+                       "Rationale": st.column_config.TextColumn(width="large"),
+                       "Countermeasure": st.column_config.TextColumn(width="large")})
+    labels = dict(zip(edited["#"], edited["Expert label"]))
     over = edited[edited["Expert label"] != edited["AI label"]]
-
+    with flow_slot:
+        legend()
+        show_flow(mermaid(steps, labels), height=min(1900, 220 + 150 * len(steps)))
     c1, c2, c3 = st.columns(3)
-    va = (edited["Expert label"] == "Value-adding").sum()
-    c1.metric("Value-adding steps", f"{va} of {len(edited)}")
-    c2.metric("Steps with waste", len(edited) - va)
-    c3.metric("Expert overrides", len(over))
-
-    left, right = st.columns([1, 1])
-    with left:
-        st.markdown("##### Waste by type (expert labels)")
-        counts = edited["Expert label"].value_counts().reindex(LABELS, fill_value=0)
-        st.bar_chart(counts[counts.index != "Value-adding"], color="#2EC4B6", horizontal=True)
-    with right:
-        st.markdown("##### Override log")
-        if over.empty:
-            st.caption("No overrides yet. Change an Expert label in the table to record one.")
-        else:
-            st.dataframe(over[["#", "AI label", "Expert label", "Expert note"]], hide_index=True, width="stretch")
-
-    stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
-    md = [f"# Lean waste review: {name}", "", f"> {DISCLAIMER}", "", f"Reviewed {stamp}. "
-          f"{va} of {len(edited)} steps value-adding; {len(over)} AI label(s) overridden by the expert.", "",
-          "| # | Step | Label | Countermeasure |", "| --- | --- | --- | --- |"]
-    md += [f"| {r['#']} | {r['Step']} | {r['Expert label']}{' (overridden)' if r['Expert label'] != r['AI label'] else ''} "
-           f"| {r['Countermeasure']} |" for _, r in edited.iterrows()]
+    c1.metric("Value-adding steps", f"{sum(l == 'Value-adding' for l in labels.values())} of {len(steps)}")
+    c2.metric("Steps with waste", sum(l != "Value-adding" for l in labels.values()))
+    c3.metric("Label overrides", len(over))
     if not over.empty:
-        md += ["", "## Override log", "", "| # | AI label | Expert label | Note |", "| --- | --- | --- | --- |"]
-        md += [f"| {r['#']} | {r['AI label']} | {r['Expert label']} | {r['Expert note']} |" for _, r in over.iterrows()]
+        st.dataframe(over[["#", "AI label", "Expert label", "Expert note"]], hide_index=True, width="stretch")
+
+    # ---- 3. future state ----
+    st.header("3 · Future state")
+    if live:
+        if st.button("Propose future state", type="primary", key=f"fs-{key}"):
+            if ss.calls >= LIVE_CAP:
+                st.warning("You've used this session's live runs.")
+            else:
+                try:
+                    import anthropic
+                    with st.spinner("Designing the future state..."):
+                        p = propose_future_state(anthropic.Anthropic(api_key=ss.key), steps, labels, version="v2")
+                        p.pop("_usage", None)
+                    ss.live["proposal"] = p
+                    ss.calls += 1
+                    st.rerun()
+                except Exception:
+                    st.error("The AI service didn't respond. Please try again, or use demo mode.")
+        st.caption("Uses your expert labels, including any overrides.")
+        proposal = ss.live.get("proposal")
+    if not proposal:
+        return
+    st.markdown(f"_{proposal.get('summary', '')}_")
+    g = guardrails(steps, labels, proposal)
+    problems = []
+    if g["value_adding_removed"]:
+        problems.append(f"removes value-adding step(s) {g['value_adding_removed']}")
+    if g["change_not_tied_to_its_waste"]:
+        problems.append(f"change(s) not tied to the step's own waste: {g['change_not_tied_to_its_waste']}")
+    if g["replaced_step_also_changed"]:
+        problems.append(f"step(s) {g['replaced_step_also_changed']} are changed AND replaced by a new step: accept only one")
+    if g["change_without_new_wording"]:
+        problems.append(f"change(s) with no new wording: {g['change_without_new_wording']}")
+    if problems:
+        st.warning("Guardrail checks flagged: " + "; ".join(problems) + ".")
+    else:
+        st.success("Guardrail checks passed: no value-adding step removed, every change tied to its waste.")
+    st.markdown("Accept or reject each proposed change. The future-state flow uses accepted changes only.")
+
+    accepted = set()
+    by_n = {s["n"]: s for s in steps}
+    for c in sorted(proposal.get("changes", []), key=lambda c: c["n"]):
+        if c["action"] == "keep":
+            continue
+        s = by_n.get(c["n"], {"text": ""})
+        flag = " ⚠️" if c["n"] in g["replaced_step_also_changed"] + g["value_adding_removed"] else ""
+        a, b = st.columns([4, 1.3])
+        a.markdown(f"**Step {c['n']} · {ACTION_WORD[c['action']]}**{flag} · _{c.get('waste_addressed', '')}_  \n"
+                   f"<span style='opacity:.7'>{s['text']}</span>"
+                   + (f"  \n→ {c['new_text']}" if c.get("new_text") else "")
+                   + (f" (combined into step {c['combine_with']})" if c.get("combine_with") else "")
+                   + f"  \n<span style='opacity:.7;font-size:13px'>{c['rationale']}</span>", unsafe_allow_html=True)
+        if b.radio("Decision", ["Undecided", "Accept", "Reject"], key=f"{key}-c{c['n']}",
+                   label_visibility="collapsed") == "Accept":
+            accepted.add(("c", c["n"]))
+    for i, ns in enumerate(proposal.get("new_steps", [])):
+        a, b = st.columns([4, 1.3])
+        a.markdown(f"**New step after {ns['after_n']} · {ns['role']}**  \n→ {ns['text']}  \n"
+                   f"<span style='opacity:.7;font-size:13px'>Replaces step(s) {ns['replaces']}. {ns['rationale']}</span>",
+                   unsafe_allow_html=True)
+        if b.radio("Decision", ["Undecided", "Accept", "Reject"], key=f"{key}-a{i}",
+                   label_visibility="collapsed") == "Accept":
+            accepted.add(("a", i))
+
+    fut = apply_changes(steps, proposal, accepted)
+    total = sum(c["action"] != "keep" for c in proposal.get("changes", [])) + len(proposal.get("new_steps", []))
+    k1, k2, k3 = st.columns(3)
+    k1.metric("Steps", len(fut), delta=len(fut) - len(steps), delta_color="inverse")
+    k2.metric("Hand-offs between people", handoffs(fut), delta=handoffs(fut) - handoffs(steps), delta_color="inverse")
+    k3.metric("Changes accepted", f"{len(accepted)} of {total}")
+    st.caption("Blue: changed · Teal: new · Grey: unchanged. Rejected or undecided changes leave the current step as it is.")
+    show_flow(mermaid(fut, future=True), height=min(1900, 220 + 150 * len(fut)))
+
+    md = ["# Lean waste analysis", "", f"> {DISCLAIMER}", "", "## Current state", "",
+          "| # | Role | Step | Waste (expert) |", "| --- | --- | --- | --- |"]
+    md += [f"| {s['n']} | {s.get('role', '')} | {s['text']} | {labels[s['n']]} |" for s in steps]
+    if not over.empty:
+        md += ["", "## Label overrides", ""] + [f"- Step {r['#']}: {r['AI label']} → {r['Expert label']}. {r['Expert note']}"
+                                                for _, r in over.iterrows()]
+    md += ["", "## Future state (accepted changes only)", "", "| # | Role | Step | Change |", "| --- | --- | --- | --- |"]
+    md += [f"| {i + 1} | {s['role']} | {s['text']} | {s['status']} |" for i, s in enumerate(fut)]
+    md += ["", "## Diagrams (Mermaid)", "", "```mermaid", mermaid(steps, labels), "```", "", "```mermaid",
+           mermaid(fut, future=True), "```"]
     d1, d2 = st.columns(2)
-    d1.download_button("Download summary (Markdown)", "\n".join(md), file_name="lean-waste-review.md")
-    d2.download_button("Download all labels (CSV)", edited.to_csv(index=False), file_name="lean-waste-review.csv")
+    d1.download_button("Download analysis (Markdown)", "\n".join(md), file_name="lean-waste-analysis.md")
+    d2.download_button("Download labels (CSV)", edited.to_csv(index=False), file_name="lean-waste-labels.csv")
 
 
 # ---------- layout ----------
 st.caption(DISCLAIMER)
-st.title("Lean Waste Classifier")
-st.write("Paste the steps of a process map. Each step is tagged with one of the 8 Lean wastes or Value-adding, "
-         "with a confidence, the reasoning and a countermeasure. The process improvement expert accepts or "
-         "overrides every label.")
+st.title("Lean Waste Analyzer")
+st.write("Paste the steps of a current-state process, or upload a document or a picture of the process map. "
+         "The app draws the flow, finds the waste in each step and proposes a future state. "
+         "You decide: override any label and accept or reject every change.")
 
-mode = st.radio("Mode", ["Demo: example process maps", "Live: classify your own steps"],
+mode = st.radio("Mode", ["Demo: example processes", "Live: analyze your own process"],
                 horizontal=True, label_visibility="collapsed")
 
 if mode.startswith("Demo"):
     demo = load_demo()
-    pick = st.selectbox("Example process map (invented)", [d["name"] for d in demo])
+    pick = st.selectbox("Example (invented)", [d["name"] for d in demo])
     d = next(x for x in demo if x["name"] == pick)
-    st.caption("Saved result from prompt v2; no AI call.")
-    review(d["name"], d["steps"], d["result"], key=d["name"])
+    st.caption("Saved results; no AI call. Two examples were uploaded as files: a picture of a swimlane map and a PDF procedure.")
+
+    def preview(d=d):
+        f = {"purchase-request-map": "purchase-request-map.png", "vendor-setup-sop": "vendor-setup-sop.pdf"}.get(d["id"])
+        if f and f.endswith(".png"):
+            with st.expander("Uploaded picture"):
+                st.image(str(HERE / "data/samples" / f))
+        elif f:
+            with st.expander("Uploaded PDF"):
+                st.download_button("Open the sample PDF", (HERE / "data/samples" / f).read_bytes(), file_name=f)
+    run(d["id"], d["extract"]["steps"], d["labels"], d["future"], source_preview=preview)
 else:
     ss = st.session_state
     ss.setdefault("calls", 0)
     try:
-        key = st.secrets.get("ANTHROPIC_API_KEY")
+        ss.key = st.secrets.get("ANTHROPIC_API_KEY")
     except Exception:
-        key = None
-    if not key:
+        ss.key = None
+    if not ss.key:
         st.info("Live mode is not configured here. Try the demo mode above.")
         st.stop()
-    example = format_steps(load_demo()[1]["steps"][:6])
-    text = st.text_area(f"One step per line (up to {MAX_INPUT_CHARS:,} characters)", example, height=220,
-                        max_chars=MAX_INPUT_CHARS)
-    st.caption("Please use invented or non-confidential process steps only.")
-    if st.button("Classify", type="primary"):
-        steps = parse_steps(text)
-        if not steps:
-            st.warning("Add at least one step.")
-        elif ss.calls >= LIVE_CAP:
-            st.warning("You've used this session's live runs. Demo mode still has three full examples.")
+    tab1, tab2 = st.tabs(["Paste steps", "Upload a file"])
+    with tab1:
+        example = "\n".join(s["text"] for s in load_demo()[1]["extract"]["steps"][:7])
+        text = st.text_area(f"One step per line, or a description (up to {MAX_TEXT_CHARS:,} characters)", example,
+                            height=200, max_chars=MAX_TEXT_CHARS)
+    with tab2:
+        up = st.file_uploader("Text, Word, PDF or a picture of a process map (up to 5 MB)",
+                              type=["txt", "csv", "docx", "pdf", "png", "jpg", "jpeg", "webp"])
+    st.caption("If a file is uploaded, it is used instead of the pasted text. Please use invented or "
+               "non-confidential processes only.")
+    if st.button("Analyze current state", type="primary"):
+        if ss.calls >= LIVE_CAP:
+            st.warning("You've used this session's live runs. Demo mode still has five full examples.")
         else:
             try:
                 import anthropic
-                with st.spinner("Classifying..."):
-                    res = classify(anthropic.Anthropic(api_key=key), format_steps(steps), version="v2")
-                    res.pop("_usage", None)
-                ss.live = {"steps": steps, "result": res}
-                ss.calls += 1
+                block = read_upload(up.name, up.getvalue()) if up else {"type": "text", "text": text}
+                client = anthropic.Anthropic(api_key=ss.key)
+                with st.spinner("Reading the process..."):
+                    ex = extract(client, block)
+                if not ex["steps"]:
+                    st.warning(ex.get("note") or "No process steps found in that input.")
+                else:
+                    with st.spinner("Finding the waste..."):
+                        cl = classify(client, format_steps(ex["steps"]), version="v2")
+                    ss.live = {"steps": ex["steps"], "labels": cl["steps"], "proposal": None,
+                               "image": up.getvalue() if up and up.type.startswith("image") else None}
+                    ss.calls += 1
+            except ValueError as e:
+                st.error(str(e))
             except Exception:
                 st.error("The AI service didn't respond. Please try again, or use demo mode.")
     st.caption(f"Live runs used this session: {ss.calls} of {LIVE_CAP}.")
     if ss.get("live"):
-        review("Your process", ss.live["steps"], ss.live["result"], key=f"live{ss.calls}")
+        img = ss.live.get("image")
+        run(f"live{ss.calls}", ss.live["steps"], ss.live["labels"], None, live=True,
+            source_preview=(lambda: st.expander("Uploaded picture").image(img)) if img else None)
 
 p = HERE / "docs/evaluation.json"
 if p.exists():
     ev = json.loads(p.read_text())
-    with st.expander("How well does it work? (evaluation on invented process maps)"):
+    with st.expander("How well does it work? (evaluation on invented processes)"):
+        st.markdown("**Waste labels** (exact match against an answer key)")
         st.table([{"Run": r["run"], "Exact match": f"{r['exact']} of {r['steps']}",
-                   "Incl. defensible 2nd label": f"{r['acceptable']} of {r['steps']}",
-                   "Misses flagged medium/low": f"{r['misses_flagged']} of {r['misses']}"} for r in ev["runs"]])
-        st.caption("The answer key has one label per step, plus a defensible second label where Lean experts could disagree. Small test set (57 steps); one run per version.")
+                   "Incl. a defensible 2nd label": f"{r['acceptable']} of {r['steps']}"} for r in ev["runs"]])
+        if ev.get("pipeline"):
+            st.markdown("**Full pipeline** (rule-based checks on 7 inputs: 5 text maps, 1 picture, 1 PDF)")
+            st.table(ev["pipeline"])
 st.divider()
 st.caption(DISCLAIMER + " Built by Topaz Montague · [Portfolio](https://portfolio.lean6.org)")

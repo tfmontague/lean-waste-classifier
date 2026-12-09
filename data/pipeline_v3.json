@@ -1,0 +1,2066 @@
+{
+ "version": "v3",
+ "results": [
+  {
+   "id": "checkin",
+   "name": "Patient Check-in and Visit Preparation",
+   "heldout": false,
+   "input": "text",
+   "extract": {
+    "process_name": "Patient Check-in and Visit Preparation",
+    "steps": [
+     {
+      "n": 1,
+      "text": "Patient waits in the lobby an average of 18 minutes until their number is called.",
+      "role": "Patient",
+      "kind": "step"
+     },
+     {
+      "n": 2,
+      "text": "Front desk staff ask for name, date of birth, address and insurance, the same details the patient entered during online pre-registration.",
+      "role": "Front Desk Staff",
+      "kind": "step"
+     },
+     {
+      "n": 3,
+      "text": "Staff photocopy the insurance card even though a scan was uploaded at pre-registration.",
+      "role": "Front Desk Staff",
+      "kind": "step"
+     },
+     {
+      "n": 4,
+      "text": "Clipboards and pens are kept at the nurse station, so the receptionist walks to the back to get them for each patient.",
+      "role": "Receptionist",
+      "kind": "step"
+     },
+     {
+      "n": 5,
+      "text": "Completed paper forms are carried in batches to the records room down the hall every hour.",
+      "role": "Front Desk Staff",
+      "kind": "step"
+     },
+     {
+      "n": 6,
+      "text": "A medical assistant re-types the paper medical history form into the electronic record.",
+      "role": "Medical Assistant",
+      "kind": "step"
+     },
+     {
+      "n": 7,
+      "text": "About 1 in 8 check-ins has the wrong insurance plan selected, which causes a claim to be rejected later.",
+      "role": "Front Desk Staff",
+      "kind": "decision"
+     },
+     {
+      "n": 8,
+      "text": "The clinic prints visit summaries for the whole day's schedule each morning, though most are never read.",
+      "role": "System",
+      "kind": "step"
+     },
+     {
+      "n": 9,
+      "text": "A stack of unscanned referral letters builds up in a tray until Friday.",
+      "role": "Front Desk Staff",
+      "kind": "step"
+     },
+     {
+      "n": 10,
+      "text": "Experienced medical assistants spend 20 minutes a day stapling and sorting paperwork instead of caring for patients.",
+      "role": "Medical Assistant",
+      "kind": "step"
+     },
+     {
+      "n": 11,
+      "text": "A medical assistant takes the patient's vital signs.",
+      "role": "Medical Assistant",
+      "kind": "step"
+     },
+     {
+      "n": 12,
+      "text": "The patient waits in the exam room for the provider after vitals.",
+      "role": "Patient",
+      "kind": "step"
+     },
+     {
+      "n": 13,
+      "text": "The provider examines the patient and agrees a treatment plan with them.",
+      "role": "Provider",
+      "kind": "step"
+     }
+    ],
+    "mode": "list"
+   },
+   "labels": [
+    {
+     "n": 1,
+     "label": "Waiting",
+     "confidence": "high",
+     "runner_up": "Inventory",
+     "rationale": "The patient sits idle in the lobby for an average of 18 minutes until their number is called, so the waiting is time spent by the patient with no work happening.",
+     "countermeasure": "Offer online check-in with estimated wait times, use appointment scheduling that staggers arrivals, and call patients from the lobby by text when the room is nearly ready."
+    },
+    {
+     "n": 2,
+     "label": "Extra-processing",
+     "confidence": "medium",
+     "runner_up": "Defects",
+     "rationale": "Staff ask for name, date of birth, address and insurance, which is the same information the patient already entered during online pre-registration, so the repeated collection adds no value.",
+     "countermeasure": "Pull pre-registration data into the front desk screen and only ask the patient to confirm or correct it at check-in."
+    },
+    {
+     "n": 3,
+     "label": "Extra-processing",
+     "confidence": "high",
+     "runner_up": "Transportation",
+     "rationale": "Staff photocopy the insurance card even though a scan was already uploaded at pre-registration, which duplicates work the clinic has already captured.",
+     "countermeasure": "Make the uploaded scan the single source of the insurance card and retire the photocopy step."
+    },
+    {
+     "n": 4,
+     "label": "Motion",
+     "confidence": "high",
+     "runner_up": "Transportation",
+     "rationale": "The receptionist walks to the back of the clinic to get clipboards and pens for each patient because they are kept at the nurse station, which is unnecessary movement of a person.",
+     "countermeasure": "Stock clipboards and pens at the front desk point of use, or keep a small supply cart beside the reception station."
+    },
+    {
+     "n": 5,
+     "label": "Inventory",
+     "confidence": "medium",
+     "runner_up": "Transportation",
+     "rationale": "Completed paper forms pile up in batches and are only carried to the records room every hour, so information waits in stock rather than flowing.",
+     "countermeasure": "Scan completed forms at the point of completion or move to a continuous electronic intake so paper does not accumulate between trips."
+    },
+    {
+     "n": 6,
+     "label": "Extra-processing",
+     "confidence": "high",
+     "runner_up": "Defects",
+     "rationale": "A medical assistant re-types the paper medical history form into the electronic record, which is duplicate data entry that the customer does not pay for.",
+     "countermeasure": "Have patients complete the medical history electronically at pre-registration or capture it directly into the EHR, eliminating re-keying."
+    },
+    {
+     "n": 7,
+     "label": "Defects",
+     "confidence": "high",
+     "runner_up": "Extra-processing",
+     "rationale": "About 1 in 8 check-ins has the wrong insurance plan selected, which causes claims to be rejected later, so this is an error that requires rework.",
+     "countermeasure": "Verify insurance eligibility and plan selection against the scanned card at check-in using a required checklist or dropdown tied to the payer list."
+    },
+    {
+     "n": 8,
+     "label": "Overproduction",
+     "confidence": "high",
+     "runner_up": "Extra-processing",
+     "rationale": "The clinic prints visit summaries for the whole day's schedule each morning even though most are never read, so it makes more than is needed and too early.",
+     "countermeasure": "Print visit summaries only on demand or for patients who request a paper copy, and send the rest electronically."
+    },
+    {
+     "n": 9,
+     "label": "Inventory",
+     "confidence": "high",
+     "runner_up": "Waiting",
+     "rationale": "A stack of unscanned referral letters builds up in a tray until Friday, so work-in-process information piles up beyond what is needed now.",
+     "countermeasure": "Set a daily scanning and filing routine or a first-in-first-out queue so referrals are processed within the same day."
+    },
+    {
+     "n": 10,
+     "label": "Non-utilized talent",
+     "confidence": "high",
+     "runner_up": "Extra-processing",
+     "rationale": "Experienced medical assistants spend 20 minutes a day stapling and sorting paperwork instead of caring for patients, so their clinical skills are not used.",
+     "countermeasure": "Move stapling and sorting to clerical or support staff and redeploy experienced medical assistants to patient-facing clinical tasks."
+    },
+    {
+     "n": 11,
+     "label": "Value-adding",
+     "confidence": "high",
+     "runner_up": "Extra-processing",
+     "rationale": "Taking the patient's vital signs is clinical work the patient needs and would pay for, done by a medical assistant.",
+     "countermeasure": "Protect this step by ensuring equipment is calibrated and vitals are recorded accurately at the point of care to avoid repeat measurements."
+    },
+    {
+     "n": 12,
+     "label": "Waiting",
+     "confidence": "high",
+     "runner_up": "Inventory",
+     "rationale": "The patient waits in the exam room for the provider after vitals, so the patient is idle while the next step is not ready.",
+     "countermeasure": "Track provider availability and room turnover, and use a huddle or pull-based flow so providers are notified as soon as vitals are complete."
+    },
+    {
+     "n": 13,
+     "label": "Value-adding",
+     "confidence": "high",
+     "runner_up": "Waiting",
+     "rationale": "The provider examines the patient and agrees a treatment plan with them, which is the core care the patient came for and would pay for.",
+     "countermeasure": "Protect the examination time by removing interruptions and ensuring prior information such as history and referrals is already available before the provider enters the room."
+    }
+   ],
+   "future": {
+    "changes": [
+     {
+      "n": 1,
+      "action": "simplify",
+      "new_text": "Patient checks in on arrival and is called when a room or staff member is ready, with the wait visible on a queue display.",
+      "waste_addressed": "Waiting",
+      "rationale": "Pre-registration and visible queue reduce perceived and actual lobby waiting without eliminating the patient's place in line."
+     },
+     {
+      "n": 2,
+      "action": "remove",
+      "waste_addressed": "Extra-processing",
+      "rationale": "Pre-registered details should be verified on screen, not re-asked, so the repeated questioning adds no value."
+     },
+     {
+      "n": 3,
+      "action": "remove",
+      "waste_addressed": "Extra-processing",
+      "rationale": "The uploaded scan at pre-registration is sufficient, so photocopying the card is unnecessary."
+     },
+     {
+      "n": 4,
+      "action": "remove",
+      "waste_addressed": "Motion",
+      "rationale": "Digital forms replace clipboards, so the walk to fetch paper and pens is no longer needed."
+     },
+     {
+      "n": 5,
+      "action": "remove",
+      "waste_addressed": "Inventory",
+      "rationale": "Forms go digital at the point of entry, eliminating batch carrying to the records room."
+     },
+     {
+      "n": 6,
+      "action": "remove",
+      "waste_addressed": "Extra-processing",
+      "rationale": "Patient history entered digitally at pre-registration flows straight into the record, so re-typing is avoided."
+     },
+     {
+      "n": 7,
+      "action": "simplify",
+      "new_text": "Front desk staff verify the insurance plan selected against the scanned card and eligibility check before check-in is completed.",
+      "waste_addressed": "Defects",
+      "rationale": "A verification step protects claim accuracy and money, so it is simplified rather than removed."
+     },
+     {
+      "n": 8,
+      "action": "automate",
+      "new_text": "The system makes visit summaries available electronically on demand, with no daily batch printing.",
+      "waste_addressed": "Overproduction",
+      "rationale": "Printing for the whole schedule wastes paper; on-demand electronic access meets the need without overproduction."
+     },
+     {
+      "n": 9,
+      "action": "automate",
+      "new_text": "Referral letters are received and scanned into the record on arrival, through an electronic intake route.",
+      "waste_addressed": "Inventory",
+      "rationale": "Automated intake removes the paper tray and the Friday backlog entirely."
+     },
+     {
+      "n": 10,
+      "action": "move",
+      "new_role": "Medical Assistant",
+      "new_text": "Medical assistants focus on patient care and vital signs, with clerical sorting and stapling removed from their day.",
+      "waste_addressed": "Non-utilized talent",
+      "rationale": "Clerical paperwork is removed by digital intake, so experienced staff spend that time on patient care."
+     },
+     {
+      "n": 11,
+      "action": "keep",
+      "waste_addressed": "Value-adding",
+      "rationale": "Vital signs are value-adding clinical work and must remain."
+     },
+     {
+      "n": 12,
+      "action": "simplify",
+      "new_text": "Patient moves to an exam room as soon as vitals are complete, with the provider notified electronically.",
+      "waste_addressed": "Waiting",
+      "rationale": "Automatic provider notification and room pull-through shortens the wait after vitals without changing clinical work."
+     },
+     {
+      "n": 13,
+      "action": "keep",
+      "waste_addressed": "Value-adding",
+      "rationale": "Examination and treatment planning are the core value-adding work and must remain."
+     }
+    ],
+    "new_steps": [
+     {
+      "after_n": 1,
+      "text": "Pre-registration data and insurance scan are automatically pulled into the check-in record.",
+      "role": "System",
+      "replaces": [
+       2,
+       3
+      ],
+      "rationale": "Automatic data pull removes duplicate questioning and photocopying at check-in."
+     }
+    ],
+    "summary": "Patients pre-register digitally, so check-in relies on verifying existing data instead of re-collecting it on paper. Paper handling, batch printing and manual re-typing are removed, leaving value-adding clinical steps and a verified insurance check."
+   },
+   "guardrails": {
+    "value_adding_removed": [],
+    "change_not_tied_to_its_waste": [],
+    "steps_without_a_decision": [],
+    "change_without_new_wording": [],
+    "replaced_step_also_changed": [],
+    "waste_steps_left_unchanged": [],
+    "new_steps": 1,
+    "steps_before": 13,
+    "steps_after_all_accepted": 9,
+    "handoffs_before": 8,
+    "handoffs_after_all_accepted": 4,
+    "passed": true,
+    "extraction": {
+     "input_steps": 13,
+     "extracted_steps": 13,
+     "matched_in_order": 13
+    }
+   },
+   "usage": [
+    {
+     "input_tokens": 1139,
+     "output_tokens": 382,
+     "stop_reason": "tool_use"
+    },
+    {
+     "input_tokens": 1743,
+     "output_tokens": 1746,
+     "stop_reason": "tool_use",
+     "attempts": 1
+    },
+    {
+     "input_tokens": 2056,
+     "output_tokens": 1304,
+     "stop_reason": "tool_use"
+    }
+   ]
+  },
+  {
+   "id": "invoice",
+   "name": "Supplier Invoice Approval and Payment",
+   "heldout": false,
+   "input": "text",
+   "extract": {
+    "process_name": "Supplier Invoice Approval and Payment",
+    "steps": [
+     {
+      "n": 1,
+      "text": "The accounts payable clerk prints each emailed invoice to put it in a paper folder.",
+      "role": "Accounts Payable Clerk",
+      "kind": "step"
+     },
+     {
+      "n": 2,
+      "text": "Printed invoices wait in the approver's in-tray for an average of 6 days.",
+      "role": "Department Manager",
+      "kind": "step"
+     },
+     {
+      "n": 3,
+      "text": "The clerk takes invoices to the department manager's office on another floor for signature.",
+      "role": "Accounts Payable Clerk",
+      "kind": "step"
+     },
+     {
+      "n": 4,
+      "text": "One clerk keys the invoice into the accounting system, then a second clerk re-keys it into a spreadsheet tracker.",
+      "role": "Accounts Payable Clerk",
+      "kind": "step"
+     },
+     {
+      "n": 5,
+      "text": "About 5% of invoices are paid twice because duplicates aren't caught.",
+      "role": "Accounts Payable Clerk",
+      "kind": "step"
+     },
+     {
+      "n": 6,
+      "text": "Invoices under $100 need the same three signatures as invoices over $50,000.",
+      "role": "Department Manager",
+      "kind": "decision"
+     },
+     {
+      "n": 7,
+      "text": "The clerk searches several shared folders to find the matching purchase order.",
+      "role": "Accounts Payable Clerk",
+      "kind": "step"
+     },
+     {
+      "n": 8,
+      "text": "Finance produces a 40-page weekly aging report that no one has opened in months.",
+      "role": "Finance Manager",
+      "kind": "step"
+     },
+     {
+      "n": 9,
+      "text": "Over 300 approved invoices sit unpaid until the monthly payment run.",
+      "role": "Accounts Payable Clerk",
+      "kind": "step"
+     },
+     {
+      "n": 10,
+      "text": "A senior accountant with audit experience spends most of her week chasing signatures by email.",
+      "role": "Senior Accountant",
+      "kind": "step"
+     },
+     {
+      "n": 11,
+      "text": "Payment is sent to the supplier for an approved, matched invoice.",
+      "role": "System",
+      "kind": "step"
+     },
+     {
+      "n": 12,
+      "text": "An invoice with a pricing error is sent back to the supplier, who issues a corrected one.",
+      "role": "Supplier",
+      "kind": "decision"
+     }
+    ],
+    "mode": "list"
+   },
+   "labels": [
+    {
+     "n": 1,
+     "label": "Extra-processing",
+     "confidence": "medium",
+     "runner_up": "Transportation",
+     "rationale": "Printing emailed invoices to file them in a paper folder is a conversion the customer does not need, since the digital invoice already exists.",
+     "countermeasure": "Keep invoices in the electronic workflow and eliminate the print-and-file step, using a digital approval queue instead."
+    },
+    {
+     "n": 2,
+     "label": "Inventory",
+     "confidence": "high",
+     "runner_up": "Waiting",
+     "rationale": "Printed invoices pile up in the approver's in-tray for an average of 6 days before any action is taken.",
+     "countermeasure": "Set a maximum queue time and route approvals electronically with reminders or escalation after 1 to 2 days."
+    },
+    {
+     "n": 3,
+     "label": "Transportation",
+     "confidence": "high",
+     "runner_up": "Motion",
+     "rationale": "The clerk carries invoices to a manager's office on another floor, which moves the documents rather than the value of the invoice.",
+     "countermeasure": "Route approvals electronically so documents do not need to be carried between floors."
+    },
+    {
+     "n": 4,
+     "label": "Extra-processing",
+     "confidence": "high",
+     "runner_up": "Defects",
+     "rationale": "The invoice is keyed into the accounting system and then re-keyed into a spreadsheet tracker, which is duplicate data entry the customer does not pay for.",
+     "countermeasure": "Use a single data entry point and generate the tracker automatically from the accounting system."
+    },
+    {
+     "n": 5,
+     "label": "Defects",
+     "confidence": "high",
+     "runner_up": "Extra-processing",
+     "rationale": "Duplicate payments that happen to about 5% of invoices are errors that require correction and recovery of funds.",
+     "countermeasure": "Add an automated duplicate check on supplier, invoice number, and amount before payment is released."
+    },
+    {
+     "n": 6,
+     "label": "Extra-processing",
+     "confidence": "high",
+     "runner_up": "Defects",
+     "rationale": "Invoices under $100 receive the same three signatures as those over $50,000, which is approval work beyond what the risk requires.",
+     "countermeasure": "Create tiered approval thresholds so low-value invoices need fewer or no signatures."
+    },
+    {
+     "n": 7,
+     "label": "Motion",
+     "confidence": "high",
+     "runner_up": "Waiting",
+     "rationale": "The clerk searches several shared folders to find the matching purchase order, which is unnecessary movement through files to locate information.",
+     "countermeasure": "Link invoices to purchase orders in the system using a PO number field so matching is retrieved directly."
+    },
+    {
+     "n": 8,
+     "label": "Overproduction",
+     "confidence": "high",
+     "runner_up": "Extra-processing",
+     "rationale": "A 40-page weekly aging report that no one has opened in months is produced more often than anyone needs it.",
+     "countermeasure": "Stop producing the report and, if needed, replace it with a short exception report on items that need action."
+    },
+    {
+     "n": 9,
+     "label": "Inventory",
+     "confidence": "high",
+     "runner_up": "Waiting",
+     "rationale": "Over 300 approved invoices sit unpaid until the monthly payment run, so approved work accumulates as a backlog.",
+     "countermeasure": "Move to more frequent or continuous payment runs aligned with terms, so approved invoices are paid as they are ready."
+    },
+    {
+     "n": 10,
+     "label": "Non-utilized talent",
+     "confidence": "high",
+     "runner_up": "Motion",
+     "rationale": "A senior accountant with audit experience spends most of her week chasing signatures by email instead of using her expertise.",
+     "countermeasure": "Automate approval reminders and reassign chasing work to a clerk so she can focus on audit and control analysis."
+    },
+    {
+     "n": 11,
+     "label": "Value-adding",
+     "confidence": "high",
+     "runner_up": "Waiting",
+     "rationale": "Paying the supplier for an approved, matched invoice is the outcome the supplier and customer expect.",
+     "countermeasure": "Protect this step by keeping matching and approval controls in place so payments stay accurate and on time."
+    },
+    {
+     "n": 12,
+     "label": "Defects",
+     "confidence": "high",
+     "runner_up": "Waiting",
+     "rationale": "An invoice with a pricing error must be returned and a corrected one reissued, which is rework caused by an upstream error.",
+     "countermeasure": "Validate prices against the purchase order at invoice entry and work with suppliers on accurate pricing up front."
+    }
+   ],
+   "future": {
+    "changes": [
+     {
+      "n": 1,
+      "action": "automate",
+      "new_text": "System receives emailed invoice and stores it electronically in the AP workflow, with no printing.",
+      "waste_addressed": "Extra-processing",
+      "rationale": "Electronic capture removes printing and paper folders entirely.",
+      "new_role": "System"
+     },
+     {
+      "n": 2,
+      "action": "automate",
+      "new_text": "System routes the electronic invoice to the department manager's approval queue with reminders for overdue approvals.",
+      "waste_addressed": "Inventory",
+      "rationale": "Electronic routing with reminders replaces the 6-day wait in a paper in-tray.",
+      "new_role": "System"
+     },
+     {
+      "n": 3,
+      "action": "remove",
+      "waste_addressed": "Transportation",
+      "rationale": "Electronic approval routing makes physically carrying invoices to another floor unnecessary."
+     },
+     {
+      "n": 4,
+      "action": "automate",
+      "new_text": "System captures invoice data once and writes it to the accounting system and tracker.",
+      "waste_addressed": "Extra-processing",
+      "rationale": "A single automatic data capture eliminates double keying and the separate spreadsheet.",
+      "new_role": "System"
+     },
+     {
+      "n": 5,
+      "action": "automate",
+      "new_text": "System matches each invoice against existing invoices and blocks duplicates before payment.",
+      "waste_addressed": "Defects",
+      "rationale": "Automated duplicate checking prevents double payments before they happen.",
+      "new_role": "System"
+     },
+     {
+      "n": 6,
+      "action": "simplify",
+      "new_text": "Approval tiers scale to invoice value: small invoices need one approver, and only large invoices need the full three signatures.",
+      "waste_addressed": "Extra-processing",
+      "rationale": "Value-based approval tiers keep control on large payments while cutting effort on small ones."
+     },
+     {
+      "n": 7,
+      "action": "automate",
+      "new_text": "System automatically links each invoice to its matching purchase order.",
+      "waste_addressed": "Motion",
+      "rationale": "Automatic PO matching removes manual searching across shared folders.",
+      "new_role": "System"
+     },
+     {
+      "n": 8,
+      "action": "remove",
+      "waste_addressed": "Overproduction",
+      "rationale": "No one reads the 40-page weekly aging report; replace it with an on-demand dashboard if needed."
+     },
+     {
+      "n": 9,
+      "action": "simplify",
+      "new_text": "Approved, matched invoices are paid on their due dates through a scheduled payment run.",
+      "waste_addressed": "Inventory",
+      "rationale": "Paying on due dates instead of waiting for the monthly run clears the backlog of approved invoices."
+     },
+     {
+      "n": 10,
+      "action": "move",
+      "new_role": "Department Manager",
+      "new_text": "Department managers approve invoices in the system; the senior accountant is freed from chasing signatures.",
+      "waste_addressed": "Non-utilized talent",
+      "rationale": "Automated reminders make approvers responsible, freeing the senior accountant for audit work."
+     },
+     {
+      "n": 11,
+      "action": "keep",
+      "waste_addressed": "Value-adding",
+      "rationale": "Supplier payment is the core value step and stays unchanged."
+     },
+     {
+      "n": 12,
+      "action": "simplify",
+      "new_text": "Pricing errors are flagged at matching so that the supplier is asked for a corrected invoice only when needed.",
+      "waste_addressed": "Defects",
+      "rationale": "Catching pricing mismatches at matching reduces returned invoices and rework with suppliers."
+     }
+    ],
+    "new_steps": [
+     {
+      "after_n": 2,
+      "text": "System sends automatic reminders to approvers for invoices pending over a set number of days.",
+      "role": "System",
+      "replaces": [
+       10
+      ],
+      "rationale": "Reminders replace the senior accountant's manual signature chasing."
+     }
+    ],
+    "summary": "Invoices move electronically from receipt through automatic PO matching, duplicate checks, tiered approval, and single data entry, with payment on due dates. The paper handling, double keying, unused weekly report, and manual signature chasing are removed."
+   },
+   "guardrails": {
+    "value_adding_removed": [],
+    "change_not_tied_to_its_waste": [],
+    "steps_without_a_decision": [],
+    "change_without_new_wording": [],
+    "replaced_step_also_changed": [
+     10
+    ],
+    "waste_steps_left_unchanged": [],
+    "new_steps": 1,
+    "steps_before": 12,
+    "steps_after_all_accepted": 11,
+    "handoffs_before": 8,
+    "handoffs_after_all_accepted": 3,
+    "passed": false,
+    "extraction": {
+     "input_steps": 12,
+     "extracted_steps": 12,
+     "matched_in_order": 12
+    }
+   },
+   "usage": [
+    {
+     "input_tokens": 1086,
+     "output_tokens": 383,
+     "stop_reason": "tool_use"
+    },
+    {
+     "input_tokens": 1690,
+     "output_tokens": 1426,
+     "stop_reason": "tool_use",
+     "attempts": 1
+    },
+    {
+     "input_tokens": 2007,
+     "output_tokens": 1303,
+     "stop_reason": "tool_use"
+    }
+   ]
+  },
+  {
+   "id": "onboarding",
+   "name": "New Hire Onboarding (Current State)",
+   "heldout": false,
+   "input": "text",
+   "extract": {
+    "process_name": "New Hire Onboarding (Current State)",
+    "steps": [
+     {
+      "n": 1,
+      "text": "The new hire fills in the same personal details on four separate forms.",
+      "role": "New Hire",
+      "kind": "step"
+     },
+     {
+      "n": 2,
+      "text": "The laptop is ordered only after the start date, so the new hire waits 3 days without equipment.",
+      "role": "Supplier",
+      "kind": "step"
+     },
+     {
+      "n": 3,
+      "text": "IT staff drive each laptop from the warehouse building to headquarters.",
+      "role": "IT Staff",
+      "kind": "step"
+     },
+     {
+      "n": 4,
+      "text": "HR keeps 200 printed welcome binders in stock, and most are recycled when policies change.",
+      "role": "HR Coordinator",
+      "kind": "step"
+     },
+     {
+      "n": 5,
+      "text": "The new hire walks between three floors to get a badge, a parking pass and a photo taken.",
+      "role": "New Hire",
+      "kind": "step"
+     },
+     {
+      "n": 6,
+      "text": "System access is set up with the wrong role for about 1 in 5 hires and must be redone.",
+      "role": "IT Staff",
+      "kind": "step"
+     },
+     {
+      "n": 7,
+      "text": "Hiring managers' request forms queue up in HR until a weekly batch review.",
+      "role": "Hiring Manager",
+      "kind": "step"
+     },
+     {
+      "n": 8,
+      "text": "An engineer hired for cloud architecture spends the first two weeks doing data entry because no project is ready.",
+      "role": "Hiring Manager",
+      "kind": "step"
+     },
+     {
+      "n": 9,
+      "text": "The manager walks the new hire through the team's goals and their first project.",
+      "role": "Hiring Manager",
+      "kind": "step"
+     },
+     {
+      "n": 10,
+      "text": "The new hire completes role-specific training with a mentor.",
+      "role": "Mentor",
+      "kind": "step"
+     },
+     {
+      "n": 11,
+      "text": "Payroll asks for a bank details form that was already submitted to HR.",
+      "role": "Payroll",
+      "kind": "step"
+     },
+     {
+      "n": 12,
+      "text": "The new hire waits for a manager's signature before training modules unlock.",
+      "role": "Hiring Manager",
+      "kind": "decision"
+     }
+    ],
+    "mode": "list"
+   },
+   "labels": [
+    {
+     "n": 1,
+     "label": "Extra-processing",
+     "confidence": "high",
+     "rationale": "Filling in the same personal details on four separate forms is duplicate data entry that the customer does not need.",
+     "runner_up": "Defects",
+     "countermeasure": "Capture personal details once in a single digital onboarding form and reuse the data across HR, payroll and IT forms."
+    },
+    {
+     "n": 2,
+     "label": "Waiting",
+     "confidence": "high",
+     "rationale": "The new hire 'waits 3 days without equipment' because the laptop is ordered only after the start date.",
+     "runner_up": "Inventory",
+     "countermeasure": "Trigger the laptop order when the offer is accepted so equipment is ready before the start date."
+    },
+    {
+     "n": 3,
+     "label": "Transportation",
+     "confidence": "high",
+     "rationale": "IT staff 'drive each laptop from the warehouse building to headquarters', which is moving material between sites.",
+     "runner_up": "Motion",
+     "countermeasure": "Stage laptops at the headquarters site or set up a scheduled delivery so equipment does not need to be moved on demand."
+    },
+    {
+     "n": 4,
+     "label": "Inventory",
+     "confidence": "high",
+     "rationale": "HR 'keeps 200 printed welcome binders in stock' and most are recycled when policies change, so material piles up beyond current need.",
+     "runner_up": "Overproduction",
+     "countermeasure": "Switch to digital welcome materials or print small batches on demand so stock does not exceed near-term use."
+    },
+    {
+     "n": 5,
+     "label": "Motion",
+     "confidence": "high",
+     "rationale": "The new hire 'walks between three floors to get a badge, a parking pass and a photo taken', which is unnecessary movement of a person.",
+     "runner_up": "Transportation",
+     "countermeasure": "Consolidate badge, parking pass and photo into one location or a single visit scheduled before the start date."
+    },
+    {
+     "n": 6,
+     "label": "Defects",
+     "confidence": "high",
+     "rationale": "System access is 'set up with the wrong role for about 1 in 5 hires and must be redone', which is rework from an error.",
+     "runner_up": "Extra-processing",
+     "countermeasure": "Use a role-based access template tied to the job requisition and verify the role with the manager before provisioning."
+    },
+    {
+     "n": 7,
+     "label": "Inventory",
+     "confidence": "medium",
+     "rationale": "Hiring managers' request forms 'queue up in HR until a weekly batch review', so work piles up waiting to be processed.",
+     "runner_up": "Waiting",
+     "countermeasure": "Move to a pull system where requests are processed as they arrive, or set a daily review with a work-in-progress limit."
+    },
+    {
+     "n": 8,
+     "label": "Non-utilized talent",
+     "confidence": "high",
+     "rationale": "A cloud architecture engineer 'spends the first two weeks doing data entry because no project is ready', so their skills are not used.",
+     "runner_up": "Waiting",
+     "countermeasure": "Have a ready first project or technical onboarding task aligned to the hire's architecture skills before the start date."
+    },
+    {
+     "n": 9,
+     "label": "Value-adding",
+     "confidence": "high",
+     "rationale": "The manager walking the new hire through team goals and a first project directly builds the capability the customer needs.",
+     "runner_up": "Non-utilized talent",
+     "countermeasure": "Keep this conversation scheduled in advance with a standard agenda so it happens on day one every time."
+    },
+    {
+     "n": 10,
+     "label": "Value-adding",
+     "confidence": "high",
+     "rationale": "Role-specific training with a mentor develops the skills the new hire needs to perform the job.",
+     "runner_up": "Waiting",
+     "countermeasure": "Protect mentor time in calendars and keep training content current for each role."
+    },
+    {
+     "n": 11,
+     "label": "Extra-processing",
+     "confidence": "medium",
+     "rationale": "Payroll asks for a bank details form that 'was already submitted to HR', so the same information is re-requested and re-entered.",
+     "runner_up": "Transportation",
+     "countermeasure": "Share the HR record with payroll electronically so the bank details form is not requested twice."
+    },
+    {
+     "n": 12,
+     "label": "Waiting",
+     "confidence": "high",
+     "rationale": "The new hire 'waits for a manager's signature before training modules unlock', so the person sits idle waiting on another step.",
+     "runner_up": "Extra-processing",
+     "countermeasure": "Pre-approve training module access as part of the onboarding plan or set a same-day signature SLA for managers."
+    }
+   ],
+   "future": {
+    "changes": [
+     {
+      "n": 1,
+      "action": "automate",
+      "new_text": "New hire enters personal details once in an online onboarding portal that feeds all four forms automatically.",
+      "waste_addressed": "Extra-processing",
+      "rationale": "A single digital entry removes repeated data entry across the four forms and the duplicate effort it causes."
+     },
+     {
+      "n": 2,
+      "action": "move",
+      "new_text": "Laptop is ordered as soon as the offer is accepted, so it is ready on the start date.",
+      "new_role": "Hiring Manager",
+      "waste_addressed": "Waiting",
+      "rationale": "Ordering at offer acceptance rather than after the start date eliminates the three-day wait for equipment."
+     },
+     {
+      "n": 3,
+      "action": "simplify",
+      "new_text": "Laptops are delivered directly to the new hire or to headquarters by the supplier.",
+      "waste_addressed": "Transportation",
+      "rationale": "Direct supplier delivery removes the warehouse-to-headquarters transport leg performed by IT staff."
+     },
+     {
+      "n": 4,
+      "action": "automate",
+      "new_text": "Welcome binder is provided as a digital PDF sent automatically on acceptance; printing happens on demand only.",
+      "role": "System",
+      "waste_addressed": "Inventory",
+      "rationale": "Digital delivery removes stock of 200 binders that are mostly recycled when policies change."
+     },
+     {
+      "n": 5,
+      "action": "combine",
+      "combine_with": 5,
+      "new_text": "Badge, parking pass and photo are completed in one visit to a single location, or pre-arranged before the start date.",
+      "waste_addressed": "Motion",
+      "rationale": "Consolidating the three floor visits into one location or pre-start process cuts walking between floors."
+     },
+     {
+      "n": 6,
+      "action": "simplify",
+      "new_text": "System access is assigned from a standard role template matched to the hire's job profile, verified before start.",
+      "waste_addressed": "Defects",
+      "rationale": "Role templates reduce the 1-in-5 wrong-role errors that currently require rework."
+     },
+     {
+      "n": 7,
+      "action": "automate",
+      "new_text": "Hiring manager request forms are submitted into an online queue that HR processes on arrival rather than in a weekly batch.",
+      "waste_addressed": "Inventory",
+      "rationale": "Continuous processing removes the queue of request forms waiting for the weekly batch review."
+     },
+     {
+      "n": 8,
+      "action": "simplify",
+      "new_text": "Hiring manager prepares a project-ready onboarding plan with real work assigned from day one.",
+      "waste_addressed": "Non-utilized talent",
+      "rationale": "Having a ready project lets specialist hires use their skills instead of doing data entry."
+     },
+     {
+      "n": 9,
+      "action": "keep",
+      "waste_addressed": "Value-adding",
+      "rationale": "Goal and project walkthrough is value-adding and directly supports the new hire's start."
+     },
+     {
+      "n": 10,
+      "action": "keep",
+      "waste_addressed": "Value-adding",
+      "rationale": "Role-specific mentor training is value-adding and builds the skills the new hire needs."
+     },
+     {
+      "n": 11,
+      "action": "remove",
+      "waste_addressed": "Extra-processing",
+      "rationale": "Payroll should use the bank details already submitted to HR, so the duplicate request is unnecessary."
+     },
+     {
+      "n": 12,
+      "action": "remove",
+      "waste_addressed": "Waiting",
+      "rationale": "Training modules should unlock automatically at start, removing the wait for a manager's signature."
+     }
+    ],
+    "new_steps": [
+     {
+      "after_n": 1,
+      "text": "System shares the new hire's onboarding data with payroll, HR and IT automatically.",
+      "role": "System",
+      "replaces": [
+       11
+      ],
+      "rationale": "Automatic data sharing replaces the separate bank details request and duplicate handoffs."
+     }
+    ],
+    "summary": "Onboarding moves to a single digital entry point with equipment ordered at offer acceptance, consolidated access and badge steps, and automatic data sharing. Value-adding mentoring and manager walkthroughs are kept, while waiting and duplicate steps are removed."
+   },
+   "guardrails": {
+    "value_adding_removed": [],
+    "change_not_tied_to_its_waste": [],
+    "steps_without_a_decision": [],
+    "change_without_new_wording": [],
+    "replaced_step_also_changed": [],
+    "waste_steps_left_unchanged": [],
+    "new_steps": 1,
+    "steps_before": 12,
+    "steps_after_all_accepted": 10,
+    "handoffs_before": 9,
+    "handoffs_after_all_accepted": 3,
+    "passed": true,
+    "extraction": {
+     "input_steps": 12,
+     "extracted_steps": 12,
+     "matched_in_order": 12
+    }
+   },
+   "usage": [
+    {
+     "input_tokens": 1067,
+     "output_tokens": 352,
+     "stop_reason": "tool_use"
+    },
+    {
+     "input_tokens": 1671,
+     "output_tokens": 1430,
+     "stop_reason": "tool_use",
+     "attempts": 1
+    },
+    {
+     "input_tokens": 1958,
+     "output_tokens": 1328,
+     "stop_reason": "tool_use"
+    }
+   ]
+  },
+  {
+   "id": "repair",
+   "name": "Broken Laptop Repair Process",
+   "heldout": true,
+   "input": "text",
+   "extract": {
+    "process_name": "Broken Laptop Repair Process",
+    "steps": [
+     {
+      "n": 1,
+      "text": "The employee walks to the IT help desk on another floor to report a broken laptop because there is no online form.",
+      "role": "Employee",
+      "kind": "step"
+     },
+     {
+      "n": 2,
+      "text": "The ticket sits in an unassigned queue for 2 days.",
+      "role": "Help Desk",
+      "kind": "step"
+     },
+     {
+      "n": 3,
+      "text": "A technician re-enters the employee's details from the paper ticket into the tracking system.",
+      "role": "Technician",
+      "kind": "step"
+     },
+     {
+      "n": 4,
+      "text": "Every broken laptop is shipped to a central depot in another city, even for simple repairs.",
+      "role": "Technician",
+      "kind": "step"
+     },
+     {
+      "n": 5,
+      "text": "Spare parts for every laptop model are ordered in bulk and kept for years.",
+      "role": "Procurement",
+      "kind": "step"
+     },
+     {
+      "n": 6,
+      "text": "About 1 in 6 repaired laptops comes back within a week with the same fault.",
+      "role": "Quality Control",
+      "kind": "decision"
+     },
+     {
+      "n": 7,
+      "text": "A senior network engineer spends afternoons replacing keyboards.",
+      "role": "Senior Network Engineer",
+      "kind": "step"
+     },
+     {
+      "n": 8,
+      "text": "The technician replaces the failed part and tests the laptop.",
+      "role": "Technician",
+      "kind": "step"
+     },
+     {
+      "n": 9,
+      "text": "The help desk prints a daily ticket report for managers who read it on screen.",
+      "role": "Help Desk",
+      "kind": "step"
+     },
+     {
+      "n": 10,
+      "text": "The employee waits without a loaner laptop until the repair is complete.",
+      "role": "Employee",
+      "kind": "step"
+     }
+    ],
+    "mode": "list"
+   },
+   "labels": [
+    {
+     "n": 1,
+     "label": "Motion",
+     "confidence": "high",
+     "runner_up": "Waiting",
+     "rationale": "The employee 'walks to the IT help desk on another floor' to report a fault, which is unnecessary personal movement caused by the lack of an online form.",
+     "countermeasure": "Provide an online or app-based fault-reporting form so employees report breakdowns from their desks."
+    },
+    {
+     "n": 2,
+     "label": "Waiting",
+     "confidence": "high",
+     "runner_up": "Inventory",
+     "rationale": "The ticket 'sits in an unassigned queue for 2 days', so work and time are idle before anyone acts on it.",
+     "countermeasure": "Assign tickets automatically on creation (or at fixed daily triage) and set a maximum queue time with escalation."
+    },
+    {
+     "n": 3,
+     "label": "Extra-processing",
+     "confidence": "high",
+     "runner_up": "Defects",
+     "rationale": "A technician 're-enters the employee's details from the paper ticket into the tracking system', which is duplicate data entry the customer does not pay for.",
+     "countermeasure": "Capture the ticket digitally once, at source, so the tracking system is populated directly without re-keying."
+    },
+    {
+     "n": 4,
+     "label": "Transportation",
+     "confidence": "high",
+     "runner_up": "Waiting",
+     "rationale": "Every broken laptop is 'shipped to a central depot in another city, even for simple repairs', moving physical assets over long distances.",
+     "countermeasure": "Repair simple faults on site or at a local hub and reserve central depot shipment for complex repairs only."
+    },
+    {
+     "n": 5,
+     "label": "Inventory",
+     "confidence": "high",
+     "runner_up": "Overproduction",
+     "rationale": "Spare parts for 'every laptop model are ordered in bulk and kept for years', so stock piles up well beyond current demand.",
+     "countermeasure": "Use demand-based min/max replenishment and limit stock to models and parts actually failing in the current fleet."
+    },
+    {
+     "n": 6,
+     "label": "Defects",
+     "confidence": "high",
+     "runner_up": "Extra-processing",
+     "rationale": "About '1 in 6 repaired laptops comes back within a week with the same fault', meaning the repair was wrong and must be redone.",
+     "countermeasure": "Perform root-cause analysis on repeat faults and add a standard diagnostic checklist and post-repair test before release."
+    },
+    {
+     "n": 7,
+     "label": "Non-utilized talent",
+     "confidence": "high",
+     "runner_up": "Extra-processing",
+     "rationale": "A 'senior network engineer spends afternoons replacing keyboards', using high-level skill on a task a junior technician could do.",
+     "countermeasure": "Route hardware swaps to technicians and reserve senior engineers for network diagnosis and complex faults."
+    },
+    {
+     "n": 8,
+     "label": "Value-adding",
+     "confidence": "medium",
+     "runner_up": "Defects",
+     "rationale": "The technician 'replaces the failed part and tests the laptop', which is the actual repair the customer needs; it is value-adding only if done right first time, given the 1-in-6 return rate.",
+     "countermeasure": "Protect this step with a standard repair work instruction and a mandatory test checklist so it is right first time."
+    },
+    {
+     "n": 9,
+     "label": "Extra-processing",
+     "confidence": "medium",
+     "runner_up": "Overproduction",
+     "rationale": "The help desk 'prints a daily ticket report for managers who read it on screen', so printing is work nobody needs because the readers use the screen.",
+     "countermeasure": "Stop printing and send the daily report electronically or via a live dashboard."
+    },
+    {
+     "n": 10,
+     "label": "Waiting",
+     "confidence": "medium",
+     "runner_up": "Non-utilized talent",
+     "rationale": "The employee 'waits without a loaner laptop until the repair is complete', so the person is idle while the repair runs.",
+     "countermeasure": "Keep a pool of loaner laptops so employees can keep working while repairs are done."
+    }
+   ],
+   "future": {
+    "changes": [
+     {
+      "n": 1,
+      "action": "automate",
+      "waste_addressed": "Motion",
+      "new_text": "The employee reports a broken laptop through an online form.",
+      "rationale": "An online form removes the walk to another floor and the paper ticket.",
+      "new_role": "Employee"
+     },
+     {
+      "n": 2,
+      "action": "simplify",
+      "waste_addressed": "Waiting",
+      "new_text": "The help desk auto-assigns each new ticket to a technician on arrival.",
+      "rationale": "Automatic assignment removes the two-day wait in an unassigned queue.",
+      "new_role": "Help Desk"
+     },
+     {
+      "n": 3,
+      "action": "remove",
+      "waste_addressed": "Extra-processing",
+      "rationale": "The online form writes ticket data directly to the tracking system, so re-entry is unnecessary."
+     },
+     {
+      "n": 4,
+      "action": "simplify",
+      "waste_addressed": "Transportation",
+      "new_text": "The technician repairs simple faults on site and ships only complex cases to the depot.",
+      "rationale": "Local repair of simple faults avoids shipping every laptop to another city.",
+      "new_role": "Technician"
+     },
+     {
+      "n": 5,
+      "action": "simplify",
+      "waste_addressed": "Inventory",
+      "new_text": "Spare parts are stocked only for the most common laptop models in limited quantities.",
+      "rationale": "Limited stock for common models cuts the capital and storage tied up in bulk parts.",
+      "new_role": "Procurement"
+     },
+     {
+      "n": 6,
+      "action": "simplify",
+      "waste_addressed": "Defects",
+      "new_text": "Quality Control checks each repaired laptop against a fault checklist before return.",
+      "rationale": "A standard checklist before return should catch repeat faults before they reach the employee.",
+      "new_role": "Quality Control"
+     },
+     {
+      "n": 7,
+      "action": "move",
+      "waste_addressed": "Non-utilized talent",
+      "new_text": "A junior technician replaces keyboards; the senior network engineer handles complex network faults.",
+      "rationale": "Routing simple keyboard swaps to junior staff frees the senior engineer for higher-skill work.",
+      "new_role": "Technician"
+     },
+     {
+      "n": 8,
+      "action": "keep",
+      "waste_addressed": "Value-adding",
+      "rationale": "Replacing the failed part and testing is the core value-adding repair work."
+     },
+     {
+      "n": 9,
+      "action": "automate",
+      "waste_addressed": "Extra-processing",
+      "new_text": "The ticket status report is sent automatically to managers on screen.",
+      "rationale": "An automatic electronic report removes the daily printing that managers do not need.",
+      "new_role": "System"
+     },
+     {
+      "n": 10,
+      "action": "simplify",
+      "waste_addressed": "Waiting",
+      "new_text": "The employee is issued a loaner laptop at ticket creation while the repair is in progress.",
+      "rationale": "A loaner laptop keeps the employee working during the repair and removes idle waiting.",
+      "new_role": "Help Desk"
+     }
+    ],
+    "new_steps": [
+     {
+      "after_n": 1,
+      "text": "The system sends an automatic confirmation and status update to the employee.",
+      "role": "System",
+      "replaces": [],
+      "rationale": "Automatic updates reduce follow-up calls and waiting for status information."
+     }
+    ],
+    "summary": "Employees report faults through an online form that auto-assigns tickets, removing the walk, the re-entry and the unassigned queue. Repairs happen locally for simple faults, with quality checks, a loaner laptop, and senior talent focused on complex work."
+   },
+   "guardrails": {
+    "value_adding_removed": [],
+    "change_not_tied_to_its_waste": [],
+    "steps_without_a_decision": [],
+    "change_without_new_wording": [],
+    "replaced_step_also_changed": [],
+    "waste_steps_left_unchanged": [],
+    "new_steps": 1,
+    "steps_before": 10,
+    "steps_after_all_accepted": 10,
+    "handoffs_before": 8,
+    "handoffs_after_all_accepted": 5,
+    "passed": true,
+    "extraction": {
+     "input_steps": 10,
+     "extracted_steps": 10,
+     "matched_in_order": 10
+    }
+   },
+   "usage": [
+    {
+     "input_tokens": 1004,
+     "output_tokens": 292,
+     "stop_reason": "tool_use"
+    },
+    {
+     "input_tokens": 1608,
+     "output_tokens": 1275,
+     "stop_reason": "tool_use",
+     "attempts": 1
+    },
+    {
+     "input_tokens": 1848,
+     "output_tokens": 1140,
+     "stop_reason": "tool_use"
+    }
+   ]
+  },
+  {
+   "id": "catering",
+   "name": "Catering Order Fulfillment",
+   "heldout": true,
+   "input": "text",
+   "extract": {
+    "process_name": "Catering Order Fulfillment",
+    "steps": [
+     {
+      "n": 1,
+      "text": "An order taken by phone is written on paper, then typed into the system by another employee.",
+      "role": "Sales Associate",
+      "kind": "step"
+     },
+     {
+      "n": 2,
+      "text": "The kitchen makes 50 extra sandwiches for every order just in case.",
+      "role": "Cook",
+      "kind": "step"
+     },
+     {
+      "n": 3,
+      "text": "Cooks walk to a storage room at the far end of the building for each ingredient.",
+      "role": "Cook",
+      "kind": "step"
+     },
+     {
+      "n": 4,
+      "text": "Finished trays sit on the counter for 40 minutes until the delivery driver arrives.",
+      "role": "Cook",
+      "kind": "step"
+     },
+     {
+      "n": 5,
+      "text": "Trays are moved from the kitchen to a staging room, then to the loading dock, then to the van.",
+      "role": "Kitchen Staff",
+      "kind": "step"
+     },
+     {
+      "n": 6,
+      "text": "Dry goods are bought in six-month quantities and some expire before use.",
+      "role": "Purchasing Manager",
+      "kind": "step"
+     },
+     {
+      "n": 7,
+      "text": "About 1 in 10 orders arrives missing an item.",
+      "role": "Delivery Driver",
+      "kind": "step"
+     },
+     {
+      "n": 8,
+      "text": "A chef with pastry training is assigned to wash dishes during catering rushes.",
+      "role": "Kitchen Manager",
+      "kind": "step"
+     },
+     {
+      "n": 9,
+      "text": "A cook assembles and garnishes the trays to the customer's order.",
+      "role": "Cook",
+      "kind": "step"
+     },
+     {
+      "n": 10,
+      "text": "The driver delivers the order and sets it up at the customer's event.",
+      "role": "Delivery Driver",
+      "kind": "step"
+     }
+    ],
+    "mode": "list"
+   },
+   "labels": [
+    {
+     "n": 1,
+     "label": "Extra-processing",
+     "confidence": "medium",
+     "runner_up": "Defects",
+     "rationale": "The order is written on paper and then re-keyed into the system by another employee, a duplicate data entry the customer does not pay for.",
+     "countermeasure": "Have the order taker enter the order directly into the system during the call, eliminating the paper step and re-keying."
+    },
+    {
+     "n": 2,
+     "label": "Overproduction",
+     "confidence": "high",
+     "runner_up": "Inventory",
+     "rationale": "The kitchen makes 50 extra sandwiches for every order \"just in case,\" producing more than the order needs.",
+     "countermeasure": "Produce to the confirmed order quantity and set a small, data-based buffer only for recurring events."
+    },
+    {
+     "n": 3,
+     "label": "Motion",
+     "confidence": "high",
+     "runner_up": "Transportation",
+     "rationale": "Cooks walk to a storage room at the far end of the building for each ingredient, which is unnecessary movement of people.",
+     "countermeasure": "Relocate frequently used ingredients to a staged point near the prep station, or batch-pull ingredients for the whole order at once."
+    },
+    {
+     "n": 4,
+     "label": "Waiting",
+     "confidence": "high",
+     "runner_up": "Inventory",
+     "rationale": "Finished trays sit on the counter for 40 minutes until the driver arrives, so the work is idle between steps.",
+     "countermeasure": "Time the tray completion to the driver's arrival or schedule pickups so finished trays go out promptly."
+    },
+    {
+     "n": 5,
+     "label": "Transportation",
+     "confidence": "high",
+     "runner_up": "Motion",
+     "rationale": "Trays are moved from the kitchen to a staging room, then to the loading dock, then to the van, which is multiple moves of materials with no added value.",
+     "countermeasure": "Route trays directly from the kitchen to the loading point or van, removing the staging room hop."
+    },
+    {
+     "n": 6,
+     "label": "Inventory",
+     "confidence": "high",
+     "runner_up": "Overproduction",
+     "rationale": "Dry goods bought in six-month quantities pile up and some expire before use, so stock exceeds current need.",
+     "countermeasure": "Adopt min/max reorder levels based on actual usage and buy dry goods on a shorter cycle."
+    },
+    {
+     "n": 7,
+     "label": "Defects",
+     "confidence": "high",
+     "runner_up": "Extra-processing",
+     "rationale": "About 1 in 10 orders arrives missing an item, which is an error requiring correction or redelivery.",
+     "countermeasure": "Use a pick checklist verified against the order before loading the van."
+    },
+    {
+     "n": 8,
+     "label": "Non-utilized talent",
+     "confidence": "high",
+     "runner_up": "Motion",
+     "rationale": "A chef with pastry training is assigned to wash dishes, so her skills are not used.",
+     "countermeasure": "Assign trained chefs to cooking and pastry tasks during rushes and use a separate dishwashing rota."
+    },
+    {
+     "n": 9,
+     "label": "Value-adding",
+     "confidence": "medium",
+     "runner_up": "Extra-processing",
+     "rationale": "A cook assembles and garnishes the trays to the customer's order, which is the work the customer is paying for.",
+     "countermeasure": "Protect this step with standard work and a visual order spec so trays are built right the first time."
+    },
+    {
+     "n": 10,
+     "label": "Value-adding",
+     "confidence": "medium",
+     "runner_up": "Waiting",
+     "rationale": "The driver delivers the order and sets it up at the customer's event, a service the customer values.",
+     "countermeasure": "Keep setup standardized with a checklist and confirm the order contents on arrival to avoid repeat trips."
+    }
+   ],
+   "future": {
+    "changes": [
+     {
+      "n": 1,
+      "action": "automate",
+      "waste_addressed": "Extra-processing",
+      "new_text": "Customer places order directly in the ordering system (online or by phone entry at the time of call).",
+      "rationale": "Direct entry into the system removes the paper write-then-retype step and its double handling.",
+      "new_role": "System"
+     },
+     {
+      "n": 2,
+      "action": "simplify",
+      "waste_addressed": "Overproduction",
+      "new_text": "Kitchen prepares the quantity specified on each confirmed order, with a small standard buffer set by data.",
+      "rationale": "Making 50 extra sandwiches per order is unnecessary; build to confirmed order quantity plus a data-based buffer."
+     },
+     {
+      "n": 3,
+      "action": "move",
+      "waste_addressed": "Motion",
+      "new_role": "Kitchen Staff",
+      "new_text": "Kitchen Staff pre-stage the day's ingredients at the cook line before service starts.",
+      "rationale": "Pulling ingredients in advance removes repeated walks to the far storage room during cooking."
+     },
+     {
+      "n": 4,
+      "action": "simplify",
+      "waste_addressed": "Waiting",
+      "new_text": "Cook places finished trays in the staging area and notifies the driver when they are ready for pickup.",
+      "rationale": "Scheduling pickup to readiness shortens the 40-minute counter wait for the driver."
+     },
+     {
+      "n": 5,
+      "action": "simplify",
+      "waste_addressed": "Transportation",
+      "new_text": "Kitchen Staff load finished trays directly from the kitchen to the van at the dock.",
+      "rationale": "Removing the staging room hop cuts moves between three locations to one direct path."
+     },
+     {
+      "n": 6,
+      "action": "simplify",
+      "waste_addressed": "Inventory",
+      "new_text": "Purchasing Manager orders dry goods in shorter, usage-based quantities.",
+      "rationale": "Shorter buying cycles matched to usage reduce expired stock."
+     },
+     {
+      "n": 7,
+      "action": "automate",
+      "waste_addressed": "Defects",
+      "new_text": "System checks each order against packed items with a scan-verified checklist before the van leaves.",
+      "rationale": "A system-verified checklist before dispatch catches missing items before they reach the customer.",
+      "new_role": "System"
+     },
+     {
+      "n": 8,
+      "action": "move",
+      "waste_addressed": "Non-utilized talent",
+      "new_role": "Cook",
+      "new_text": "Pastry-trained chef works on pastry and specialty items during catering rushes; dishwashing is assigned to dishwashing staff.",
+      "rationale": "Using the chef's pastry skills during rushes uses their training instead of dish duty."
+     },
+     {
+      "n": 9,
+      "action": "keep",
+      "waste_addressed": "Value-adding",
+      "rationale": "Assembling and garnishing to the customer's order is the core value-adding work."
+     },
+     {
+      "n": 10,
+      "action": "keep",
+      "waste_addressed": "Value-adding",
+      "rationale": "Delivery and setup at the event is value-adding for the customer and is kept as is."
+     }
+    ],
+    "new_steps": [
+     {
+      "after_n": 7,
+      "text": "System sends the customer an automatic order confirmation and ready-time notice.",
+      "role": "System",
+      "replaces": [],
+      "rationale": "An automatic notice replaces manual status calls and reduces customer uncertainty about delivery timing."
+     }
+    ],
+    "summary": "Orders go straight into the system, production is built to confirmed quantities, and dispatch is verified by checklist before loading. Staging, extra walking, and wasted buying are reduced while value-adding assembly and delivery are kept."
+   },
+   "guardrails": {
+    "value_adding_removed": [],
+    "change_not_tied_to_its_waste": [],
+    "steps_without_a_decision": [],
+    "change_without_new_wording": [],
+    "replaced_step_also_changed": [],
+    "waste_steps_left_unchanged": [],
+    "new_steps": 1,
+    "steps_before": 10,
+    "steps_after_all_accepted": 11,
+    "handoffs_before": 7,
+    "handoffs_after_all_accepted": 6,
+    "passed": true,
+    "extraction": {
+     "input_steps": 10,
+     "extracted_steps": 10,
+     "matched_in_order": 10
+    }
+   },
+   "usage": [
+    {
+     "input_tokens": 1004,
+     "output_tokens": 303,
+     "stop_reason": "tool_use"
+    },
+    {
+     "input_tokens": 1608,
+     "output_tokens": 1182,
+     "stop_reason": "tool_use",
+     "attempts": 1
+    },
+    {
+     "input_tokens": 1861,
+     "output_tokens": 1177,
+     "stop_reason": "tool_use"
+    }
+   ]
+  },
+  {
+   "id": "purchase-request-map",
+   "name": "Equipment purchase request (current state)",
+   "heldout": true,
+   "input": "png",
+   "extract": {
+    "process_name": "Equipment purchase request (current state)",
+    "steps": [
+     {
+      "n": 1,
+      "text": "Fill in paper request form and print 3 copies",
+      "role": "Requester",
+      "kind": "step"
+     },
+     {
+      "n": 2,
+      "text": "Walk form to manager's office for signature",
+      "role": "Requester",
+      "kind": "step"
+     },
+     {
+      "n": 3,
+      "text": "Form waits in inbox (avg 5 days)",
+      "role": "Manager",
+      "kind": "step"
+     },
+     {
+      "n": 4,
+      "text": "Approve? (all requests, even under $50)",
+      "role": "Manager",
+      "kind": "decision"
+     },
+     {
+      "n": 5,
+      "text": "Re-type request into purchasing system",
+      "role": "Purchasing",
+      "kind": "step"
+     },
+     {
+      "n": 6,
+      "text": "Call 3 suppliers for quotes (same one chosen 90% of time)",
+      "role": "Purchasing",
+      "kind": "step"
+     },
+     {
+      "n": 7,
+      "text": "Place order with supplier",
+      "role": "Purchasing",
+      "kind": "step"
+     },
+     {
+      "n": 8,
+      "text": "Email Purchasing to ask for status",
+      "role": "Requester",
+      "kind": "step"
+     }
+    ],
+    "mode": "extracted"
+   },
+   "labels": [
+    {
+     "n": 1,
+     "label": "Extra-processing",
+     "confidence": "medium",
+     "runner_up": "Motion",
+     "rationale": "Filling in a paper request form and printing 3 copies is paperwork the customer does not pay for, and duplicate copies add work.",
+     "countermeasure": "Replace the paper form with a single digital request template that captures the data once and needs no printing."
+    },
+    {
+     "n": 2,
+     "label": "Motion",
+     "confidence": "high",
+     "runner_up": "Transportation",
+     "rationale": "The person must 'walk form to manager's office', which is the person moving rather than the document alone.",
+     "countermeasure": "Route approvals electronically so the requester does not need to walk to the manager's office."
+    },
+    {
+     "n": 3,
+     "label": "Inventory",
+     "confidence": "high",
+     "runner_up": "Waiting",
+     "rationale": "The form 'waits in inbox (avg 5 days)', so work is piling up in a queue rather than people sitting idle.",
+     "countermeasure": "Set a daily approval queue review or a maximum turnaround time, and use visual tracking of pending requests."
+    },
+    {
+     "n": 4,
+     "label": "Extra-processing",
+     "confidence": "medium",
+     "runner_up": "Waiting",
+     "rationale": "Approving 'all requests, even under $50' adds an approval the customer does not need for low-value purchases.",
+     "countermeasure": "Set an approval threshold (e.g., auto-approve under $50) and require sign-off only above it."
+    },
+    {
+     "n": 5,
+     "label": "Extra-processing",
+     "confidence": "high",
+     "runner_up": "Defects",
+     "rationale": "'Re-type request into purchasing system' is duplicate data entry of information already on the form.",
+     "countermeasure": "Integrate the request form directly with the purchasing system so data is entered once."
+    },
+    {
+     "n": 6,
+     "label": "Value-adding",
+     "confidence": "low",
+     "runner_up": "Extra-processing",
+     "rationale": "Getting supplier quotes is needed to buy the item at a good price, but choosing the same supplier 90% of the time suggests the 3-quote step is often a formality.",
+     "countermeasure": "Protect the quoting step by keeping it for purchases above a threshold, and for routine buys use a preferred supplier agreement to avoid unnecessary calls."
+    },
+    {
+     "n": 7,
+     "label": "Value-adding",
+     "confidence": "high",
+     "runner_up": "Waiting",
+     "rationale": "'Place order with supplier' is the step that actually delivers the purchased item the customer needs.",
+     "countermeasure": "Protect this step by ensuring orders are placed right the first time with complete, accurate request data."
+    },
+    {
+     "n": 8,
+     "label": "Waiting",
+     "confidence": "medium",
+     "runner_up": "Extra-processing",
+     "rationale": "'Email Purchasing to ask for status' is a follow-up triggered by the delay, which reflects time spent waiting for information rather than progress.",
+     "countermeasure": "Provide visible order status tracking in the purchasing system so requesters do not need to email for updates."
+    }
+   ],
+   "future": {
+    "changes": [
+     {
+      "n": 1,
+      "action": "simplify",
+      "new_text": "Submit purchase request electronically in purchasing system",
+      "waste_addressed": "Extra-processing",
+      "rationale": "Digital request removes paper form filling and printing copies entirely.",
+      "new_role": "Requester"
+     },
+     {
+      "n": 2,
+      "action": "remove",
+      "waste_addressed": "Motion",
+      "rationale": "Electronic submission removes the need to walk the form to the manager's office."
+     },
+     {
+      "n": 3,
+      "action": "automate",
+      "new_text": "System routes request to manager for approval and notifies them on arrival",
+      "waste_addressed": "Inventory",
+      "rationale": "Automatic routing and alerts eliminate the 5-day wait in an inbox.",
+      "new_role": "System"
+     },
+     {
+      "n": 4,
+      "action": "simplify",
+      "new_text": "Manager approves requests over $50 (under $50 auto-approved)",
+      "waste_addressed": "Extra-processing",
+      "rationale": "Approval of small requests adds no control value; keep it for larger spend.",
+      "new_role": "Manager"
+     },
+     {
+      "n": 5,
+      "action": "remove",
+      "waste_addressed": "Extra-processing",
+      "rationale": "Approved electronic request flows directly into purchasing system, so re-typing is unnecessary."
+     },
+     {
+      "n": 6,
+      "action": "simplify",
+      "new_text": "Purchasing requests quote from the usual supplier, and from others only when needed",
+      "waste_addressed": "Value-adding",
+      "rationale": "Default supplier chosen 90% of time; obtain three quotes only when exception applies.",
+      "new_role": "Purchasing"
+     },
+     {
+      "n": 7,
+      "action": "automate",
+      "new_text": "System places order with selected supplier and sends confirmation",
+      "waste_addressed": "Value-adding",
+      "rationale": "Order placement is routine and can be automated once supplier is selected.",
+      "new_role": "System"
+     },
+     {
+      "n": 8,
+      "action": "automate",
+      "new_text": "System sends automatic order status updates to requester",
+      "waste_addressed": "Waiting",
+      "rationale": "Automatic status notifications remove the need for requesters to chase Purchasing by email.",
+      "new_role": "System"
+     }
+    ],
+    "new_steps": [
+     {
+      "after_n": 7,
+      "text": "System sends automatic status notification to requester at each stage",
+      "role": "System",
+      "replaces": [
+       8
+      ],
+      "rationale": "Proactive updates eliminate status-chasing emails and waiting."
+     }
+    ],
+    "summary": "The future state moves the request fully electronic, with system routing and automatic status updates replacing paper, walking, and inbox waiting. Approval is limited to larger purchases, and quotes are only sought when the default supplier is not suitable."
+   },
+   "guardrails": {
+    "value_adding_removed": [],
+    "change_not_tied_to_its_waste": [],
+    "steps_without_a_decision": [],
+    "change_without_new_wording": [],
+    "replaced_step_also_changed": [
+     8
+    ],
+    "waste_steps_left_unchanged": [],
+    "new_steps": 1,
+    "steps_before": 8,
+    "steps_after_all_accepted": 7,
+    "handoffs_before": 3,
+    "handoffs_after_all_accepted": 2,
+    "passed": false
+   },
+   "usage": [
+    {
+     "input_tokens": 3403,
+     "output_tokens": 370,
+     "stop_reason": "tool_use"
+    },
+    {
+     "input_tokens": 1475,
+     "output_tokens": 971,
+     "stop_reason": "tool_use",
+     "attempts": 2
+    },
+    {
+     "input_tokens": 1678,
+     "output_tokens": 888,
+     "stop_reason": "tool_use"
+    }
+   ]
+  },
+  {
+   "id": "vendor-setup-sop",
+   "name": "Standard procedure: New vendor setup (current state)",
+   "heldout": true,
+   "input": "pdf",
+   "extract": {
+    "process_name": "Standard procedure: New vendor setup (current state)",
+    "steps": [
+     {
+      "n": 1,
+      "text": "The buyer emails the vendor a blank setup form as a Word attachment.",
+      "role": "Buyer",
+      "kind": "step"
+     },
+     {
+      "n": 2,
+      "text": "The vendor fills in the form by hand, scans it and emails it back.",
+      "role": "Vendor",
+      "kind": "step"
+     },
+     {
+      "n": 3,
+      "text": "The buyer forwards the scanned form to Accounts Payable.",
+      "role": "Buyer",
+      "kind": "step"
+     },
+     {
+      "n": 4,
+      "text": "Forms wait in the AP shared mailbox for an average of 4 days.",
+      "role": "Accounts Payable",
+      "kind": "step"
+     },
+     {
+      "n": 5,
+      "text": "An AP specialist types the vendor details into the finance system.",
+      "role": "AP Specialist",
+      "kind": "step"
+     },
+     {
+      "n": 6,
+      "text": "A second AP specialist re-checks every field against the scan.",
+      "role": "AP Specialist",
+      "kind": "step"
+     },
+     {
+      "n": 7,
+      "text": "About 1 in 7 vendors has bank details entered wrong and payments bounce.",
+      "role": "Accounts Payable",
+      "kind": "step"
+     },
+     {
+      "n": 8,
+      "text": "The buyer checks with AP by phone several times a week for status.",
+      "role": "Buyer",
+      "kind": "step"
+     },
+     {
+      "n": 9,
+      "text": "Tax forms are printed and filed in a cabinet in the AP office.",
+      "role": "AP Specialist",
+      "kind": "step"
+     },
+     {
+      "n": 10,
+      "text": "Compliance reviews the vendor against the sanctions list.",
+      "role": "Compliance",
+      "kind": "step"
+     },
+     {
+      "n": 11,
+      "text": "The vendor is activated and the buyer can place orders.",
+      "role": "Accounts Payable",
+      "kind": "step"
+     }
+    ],
+    "mode": "extracted"
+   },
+   "labels": [
+    {
+     "n": 1,
+     "label": "Transportation",
+     "confidence": "medium",
+     "rationale": "The blank setup form is sent as a Word attachment by email, which is moving a document between parties.",
+     "runner_up": "Extra-processing",
+     "countermeasure": "Replace the emailed Word form with a single online vendor onboarding portal that the vendor completes directly."
+    },
+    {
+     "n": 2,
+     "label": "Extra-processing",
+     "confidence": "medium",
+     "rationale": "The vendor fills the form by hand, scans it and emails it back, adding print, scan and send steps that a digital form would not need; the handwritten data also has to be re-keyed later.",
+     "runner_up": "Transportation",
+     "countermeasure": "Provide a fillable digital form with validation so the vendor enters data once and submits it electronically."
+    },
+    {
+     "n": 3,
+     "label": "Transportation",
+     "confidence": "high",
+     "rationale": "The buyer forwards the scanned form by email to Accounts Payable, which only moves the document along.",
+     "runner_up": "Extra-processing",
+     "countermeasure": "Route the vendor form directly into the AP queue from the onboarding portal so no manual forwarding is needed."
+    },
+    {
+     "n": 4,
+     "label": "Waiting",
+     "confidence": "high",
+     "rationale": "Forms sit in the AP shared mailbox for an average of 4 days before anyone acts on them, so the work is idle in a queue.",
+     "runner_up": "Inventory",
+     "countermeasure": "Set a service-level target for picking up forms and use a visible queue with daily triage and assigned owners."
+    },
+    {
+     "n": 5,
+     "label": "Extra-processing",
+     "confidence": "high",
+     "rationale": "An AP specialist types vendor details into the finance system, re-keying data already captured on the form, which the customer does not pay for.",
+     "runner_up": "Defects",
+     "countermeasure": "Use a digital form that feeds the finance system directly, removing manual re-keying."
+    },
+    {
+     "n": 6,
+     "label": "Extra-processing",
+     "confidence": "medium",
+     "rationale": "A second specialist re-checks every field against the scan, a duplicate verification that exists because the first entry is error-prone.",
+     "runner_up": "Defects",
+     "countermeasure": "Replace full manual re-verification with field validation at entry (format checks, bank account validation) and spot checks."
+    },
+    {
+     "n": 7,
+     "label": "Defects",
+     "confidence": "high",
+     "rationale": "About 1 in 7 vendors has bank details entered wrong, so payments bounce and must be corrected.",
+     "runner_up": "Extra-processing",
+     "countermeasure": "Validate bank account numbers at entry and confirm them with the vendor via a bank verification or test payment before go-live."
+    },
+    {
+     "n": 8,
+     "label": "Motion",
+     "confidence": "low",
+     "rationale": "The buyer phones AP several times a week to chase status, which is repeated contact driven by lack of visibility; it could also be seen as waiting or extra-processing.",
+     "runner_up": "Waiting",
+     "countermeasure": "Give buyers a shared status tracker showing where each vendor request stands so status calls are unnecessary."
+    },
+    {
+     "n": 9,
+     "label": "Motion",
+     "confidence": "medium",
+     "rationale": "Tax forms are printed and filed in a cabinet in the AP office, which means paper handling and walking to retrieve them later; this is also extra work the customer does not need.",
+     "runner_up": "Extra-processing",
+     "countermeasure": "Store tax forms electronically in the vendor record and retire the paper print-and-file step."
+    },
+    {
+     "n": 10,
+     "label": "Value-adding",
+     "confidence": "low",
+     "rationale": "Compliance checking the vendor against the sanctions list is a required control that protects the business, though it is an internal check the customer may not directly pay for; a Lean expert could also see it as extra approval.",
+     "runner_up": "Extra-processing",
+     "countermeasure": "Automate the sanctions screening against the list at the point of data entry and run it in parallel with other checks rather than sequentially."
+    },
+    {
+     "n": 11,
+     "label": "Value-adding",
+     "confidence": "high",
+     "rationale": "Activating the vendor so the buyer can place orders is the outcome the buyer needs and would pay for.",
+     "runner_up": "Waiting",
+     "countermeasure": "Protect this step by keeping activation fast and error-free, with clear completion notice to the buyer."
+    }
+   ],
+   "future": {
+    "changes": [
+     {
+      "n": 1,
+      "action": "automate",
+      "waste_addressed": "Transportation",
+      "new_text": "The vendor completes a digital onboarding form in the vendor portal, which routes it to AP automatically.",
+      "rationale": "A portal replaces the emailed Word form, removing the attachment handoff.",
+      "new_role": "System"
+     },
+     {
+      "n": 2,
+      "action": "remove",
+      "waste_addressed": "Extra-processing",
+      "rationale": "The vendor enters their own data directly in the portal, so hand-filling and scanning are no longer needed."
+     },
+     {
+      "n": 3,
+      "action": "remove",
+      "waste_addressed": "Transportation",
+      "rationale": "The portal routes the submission straight to AP, so the buyer no longer forwards emails."
+     },
+     {
+      "n": 4,
+      "action": "simplify",
+      "waste_addressed": "Waiting",
+      "new_text": "Complete submissions are added to an AP work queue and picked up the same day.",
+      "rationale": "A visible work queue with same-day pickup replaces the 4-day shared mailbox wait."
+     },
+     {
+      "n": 5,
+      "action": "automate",
+      "waste_addressed": "Extra-processing",
+      "new_text": "The portal passes vendor details directly into the finance system without retyping.",
+      "rationale": "Direct data transfer removes manual keying of vendor details.",
+      "new_role": "System"
+     },
+     {
+      "n": 6,
+      "action": "remove",
+      "waste_addressed": "Extra-processing",
+      "rationale": "Field validation at entry and automated checks make a second manual re-check unnecessary."
+     },
+     {
+      "n": 7,
+      "action": "simplify",
+      "waste_addressed": "Defects",
+      "new_text": "Bank details are validated automatically at entry and confirmed with the vendor before activation.",
+      "rationale": "Automated format and bank verification prevents the wrong-bank-detail errors that cause bounced payments."
+     },
+     {
+      "n": 8,
+      "action": "remove",
+      "waste_addressed": "Motion",
+      "rationale": "A visible status tracker in the portal answers the buyer's question without phone calls."
+     },
+     {
+      "n": 9,
+      "action": "automate",
+      "waste_addressed": "Motion",
+      "new_text": "Tax forms are stored electronically in the vendor record.",
+      "rationale": "Digital storage removes printing and cabinet filing.",
+      "new_role": "System"
+     },
+     {
+      "n": 10,
+      "action": "keep",
+      "waste_addressed": "Value-adding",
+      "rationale": "Sanctions screening is a compliance control and must remain."
+     },
+     {
+      "n": 11,
+      "action": "keep",
+      "waste_addressed": "Value-adding",
+      "rationale": "Activation is the value step that lets the buyer place orders."
+     }
+    ],
+    "new_steps": [
+     {
+      "after_n": 1,
+      "text": "The system sends an automatic notification to the buyer and AP when a vendor submits the form.",
+      "role": "System",
+      "replaces": [
+       3
+      ],
+      "rationale": "Automatic notification replaces the buyer's manual forward and status follow-up."
+     }
+    ],
+    "summary": "The vendor self-serves in a portal that feeds data directly to the finance system, removing paper, scanning, re-keying and the duplicate check. Compliance screening and activation stay, with bank-detail validation added to cut payment defects."
+   },
+   "guardrails": {
+    "value_adding_removed": [],
+    "change_not_tied_to_its_waste": [],
+    "steps_without_a_decision": [],
+    "change_without_new_wording": [],
+    "replaced_step_also_changed": [],
+    "waste_steps_left_unchanged": [],
+    "new_steps": 1,
+    "steps_before": 11,
+    "steps_after_all_accepted": 8,
+    "handoffs_before": 9,
+    "handoffs_after_all_accepted": 2,
+    "passed": true
+   },
+   "usage": [
+    {
+     "input_tokens": 2789,
+     "output_tokens": 583,
+     "stop_reason": "tool_use"
+    },
+    {
+     "input_tokens": 1604,
+     "output_tokens": 1394,
+     "stop_reason": "tool_use",
+     "attempts": 1
+    },
+    {
+     "input_tokens": 1870,
+     "output_tokens": 1046,
+     "stop_reason": "tool_use"
+    }
+   ]
+  }
+ ]
+}
