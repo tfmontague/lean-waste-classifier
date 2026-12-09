@@ -47,8 +47,9 @@ def show_flow(code: str, height: int):
     in strict security mode, so model output can't inject markup or script."""
     page = (
         f'<pre class="mermaid" style="background:#fff;margin:0">{html.escape(code)}</pre>'
-        '<script src="/app/static/mermaid.min.js"></script><script>'
-        'mermaid.initialize({startOnLoad:true,securityLevel:"strict",theme:"base",'
+        '<script src="app/static/mermaid.min.js"></script>'
+        '<script>if(!window.mermaid){document.write(\'<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"><\\/script>\')}</script>'
+        '<script>mermaid.initialize({startOnLoad:true,securityLevel:"strict",theme:"base",'
         'flowchart:{htmlLabels:true,wrappingWidth:400}});</script>')
     if hasattr(st, "iframe"):
         st.iframe(page, height=height)
