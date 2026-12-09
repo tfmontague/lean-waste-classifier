@@ -8,7 +8,7 @@
 | **Timeline** | December 2026, about one day |
 | **AI technique** | Multimodal extraction, LLM classification and LLM redesign, each with expert review |
 | **Tools** | Claude Haiku 5.5, Python, Streamlit, SVG |
-| **Links** | [Demo](https://lean-waste-classifier.streamlit.app/) · [PRD](prd.md) · [Code](https://github.com/tfmontague/lean-waste-classifier) |
+| **Links** | [Try it](https://portfolio.lean6.org/projects/lean-waste-classifier-demo.html) · [Live app](https://lean-waste-classifier.streamlit.app/) · [PRD](prd.md) · [Code](https://github.com/tfmontague/lean-waste-classifier) · [Full case study](https://github.com/tfmontague/lean-waste-classifier/blob/main/docs/case-study.md) |
 
 > Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.
 
@@ -17,6 +17,15 @@
 - **Problem:** in a Kaizen event, redrawing the current state and labeling each step's waste can take half the session, before anyone designs the future state.
 - **Solution:** paste steps or upload a document or picture of the map. The app draws the flow, labels the waste in every step and proposes a future state with each change tied to the waste it removes. The expert overrides labels and accepts or rejects every change.
 - **Result (evaluation on invented processes):** waste labels matched an answer key on about 19 of 20 held-out steps (3 runs). The full pipeline went from passing 1 of 7 inputs to 5 of 7, after moving step extraction from the model to code. No proposal removed a value-adding step.
+
+## Roadmap highlights
+
+- **Discover & Define:** Kaizen teams spend half a session redrawing and labeling the current state. The first version stopped at waste labels, but the team needs the future state.
+- **Decide:** Current state, waste and future state, with the expert deciding at each stage, beat labels alone and a fully automatic redesign.
+- **Develop:** Paste or upload text, a PDF or a picture: the app draws horizontal swimlanes, labels each step's waste and proposes changes tied to the waste they remove.
+- **Launch:** A one-quarter pilot preparing Kaizen events, gated on low extraction errors and an accept rate above 50%.
+- **Measure:** About 94% of held-out labels matched the answer key, 5 of 7 inputs passed every guardrail, and no value-adding step was ever removed (evaluation).
+- **Iterate:** Automated checks passed while the model was inventing steps; moving list handling from the model into code made extraction exact on 5 of 5 lists.
 
 ## Discover & Define
 
