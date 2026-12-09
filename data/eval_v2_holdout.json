@@ -1,0 +1,464 @@
+{
+ "version": "v2",
+ "holdout": true,
+ "totals": {
+  "flagged_for_review": 3,
+  "misses_flagged": 0,
+  "misses": 0,
+  "steps": 20,
+  "exact": 20,
+  "acceptable": 20,
+  "exact_rate": 1.0,
+  "by_confidence": {
+   "high": {
+    "correct": 17,
+    "total": 17
+   },
+   "medium": {
+    "correct": 3,
+    "total": 3
+   },
+   "low": {
+    "correct": 0,
+    "total": 0
+   }
+  },
+  "confusions": []
+ },
+ "runs": [
+  {
+   "map": "IT laptop repair request",
+   "result": {
+    "steps": [
+     {
+      "n": 1,
+      "label": "Motion",
+      "confidence": "high",
+      "runner_up": "Waiting",
+      "rationale": "The employee 'walks to the IT help desk on another floor' to report the fault, which is unnecessary people movement caused by the missing online form.",
+      "countermeasure": "Provide an online or app-based ticket form so employees can report faults from their desks without walking."
+     },
+     {
+      "n": 2,
+      "label": "Waiting",
+      "confidence": "high",
+      "runner_up": "Inventory",
+      "rationale": "The ticket 'sits in an unassigned queue for 2 days', so the work item is idle with no one acting on it.",
+      "countermeasure": "Set a service-level target for assignment time and auto-assign tickets to an on-duty technician on creation."
+     },
+     {
+      "n": 3,
+      "label": "Extra-processing",
+      "confidence": "high",
+      "runner_up": "Defects",
+      "rationale": "A technician 're-enters the employee's details from the paper ticket into the tracking system', which is duplicate data entry the customer does not need.",
+      "countermeasure": "Capture the ticket digitally at source so the record is entered once and flows directly into the tracking system."
+     },
+     {
+      "n": 4,
+      "label": "Transportation",
+      "confidence": "high",
+      "runner_up": "Extra-processing",
+      "rationale": "Every broken laptop is 'shipped to a central depot in another city, even for simple repairs', moving physical items over long distances.",
+      "countermeasure": "Repair simple faults on site or at a local bench and reserve depot shipping for complex repairs only."
+     },
+     {
+      "n": 5,
+      "label": "Inventory",
+      "confidence": "high",
+      "runner_up": "Overproduction",
+      "rationale": "Spare parts for every model are 'ordered in bulk and kept for years', so materials pile up beyond what current repairs need.",
+      "countermeasure": "Move to a min-max or demand-based spares policy, keeping stock for high-use models only and reviewing obsolescence regularly."
+     },
+     {
+      "n": 6,
+      "label": "Defects",
+      "confidence": "high",
+      "runner_up": "Extra-processing",
+      "rationale": "About 1 in 6 repaired laptops 'comes back within a week with the same fault', which is rework caused by an incorrect repair.",
+      "countermeasure": "Perform root-cause analysis on repeat faults and add a standard diagnostic checklist and post-repair verification before release."
+     },
+     {
+      "n": 7,
+      "label": "Non-utilized talent",
+      "confidence": "high",
+      "runner_up": "Extra-processing",
+      "rationale": "A 'senior network engineer spends afternoons replacing keyboards', so high-level skill is applied to a simple task a technician could do.",
+      "countermeasure": "Route simple hardware swaps to technicians and reserve the senior engineer for complex network and diagnostic work."
+     },
+     {
+      "n": 8,
+      "label": "Value-adding",
+      "confidence": "medium",
+      "runner_up": "Defects",
+      "rationale": "The technician 'replaces the failed part and tests the laptop', which is the repair the customer actually pays for, though the repeat-fault rate suggests it is not always done right first time.",
+      "countermeasure": "Protect this step with a standard work procedure and a functional test checklist so the repair is right the first time."
+     },
+     {
+      "n": 9,
+      "label": "Overproduction",
+      "confidence": "medium",
+      "runner_up": "Extra-processing",
+      "rationale": "The help desk 'prints a daily ticket report for managers who read it on screen', so printing creates output nobody needs in that form.",
+      "countermeasure": "Stop printing and share a live digital dashboard that managers can access on screen."
+     },
+     {
+      "n": 10,
+      "label": "Waiting",
+      "confidence": "high",
+      "runner_up": "Non-utilized talent",
+      "rationale": "The employee 'waits without a loaner laptop until the repair is complete', so the person is idle for the whole repair duration.",
+      "countermeasure": "Keep a pool of loaner laptops and issue one at ticket creation for any repair expected to exceed a set time."
+     }
+    ],
+    "_usage": {
+     "input_tokens": 1608,
+     "output_tokens": 1280,
+     "stop_reason": "tool_use",
+     "attempts": 1
+    }
+   },
+   "detail": [
+    {
+     "n": 1,
+     "text": "The employee walks to the IT help desk on another floor to report a broken laptop because there is no online form.",
+     "expected": "Motion",
+     "also_ok": [],
+     "got": "Motion",
+     "runner_up": "Waiting",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "The employee 'walks to the IT help desk on another floor' to report the fault, which is unnecessary people movement caused by the missing online form."
+    },
+    {
+     "n": 2,
+     "text": "The ticket sits in an unassigned queue for 2 days.",
+     "expected": "Waiting",
+     "also_ok": [],
+     "got": "Waiting",
+     "runner_up": "Inventory",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "The ticket 'sits in an unassigned queue for 2 days', so the work item is idle with no one acting on it."
+    },
+    {
+     "n": 3,
+     "text": "A technician re-enters the employee's details from the paper ticket into the tracking system.",
+     "expected": "Extra-processing",
+     "also_ok": [],
+     "got": "Extra-processing",
+     "runner_up": "Defects",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "A technician 're-enters the employee's details from the paper ticket into the tracking system', which is duplicate data entry the customer does not need."
+    },
+    {
+     "n": 4,
+     "text": "Every broken laptop is shipped to a central depot in another city, even for simple repairs.",
+     "expected": "Transportation",
+     "also_ok": [],
+     "got": "Transportation",
+     "runner_up": "Extra-processing",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "Every broken laptop is 'shipped to a central depot in another city, even for simple repairs', moving physical items over long distances."
+    },
+    {
+     "n": 5,
+     "text": "Spare parts for every laptop model are ordered in bulk and kept for years.",
+     "expected": "Inventory",
+     "also_ok": [
+      "Overproduction"
+     ],
+     "got": "Inventory",
+     "runner_up": "Overproduction",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "Spare parts for every model are 'ordered in bulk and kept for years', so materials pile up beyond what current repairs need."
+    },
+    {
+     "n": 6,
+     "text": "About 1 in 6 repaired laptops comes back within a week with the same fault.",
+     "expected": "Defects",
+     "also_ok": [],
+     "got": "Defects",
+     "runner_up": "Extra-processing",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "About 1 in 6 repaired laptops 'comes back within a week with the same fault', which is rework caused by an incorrect repair."
+    },
+    {
+     "n": 7,
+     "text": "A senior network engineer spends afternoons replacing keyboards.",
+     "expected": "Non-utilized talent",
+     "also_ok": [],
+     "got": "Non-utilized talent",
+     "runner_up": "Extra-processing",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "A 'senior network engineer spends afternoons replacing keyboards', so high-level skill is applied to a simple task a technician could do."
+    },
+    {
+     "n": 8,
+     "text": "The technician replaces the failed part and tests the laptop.",
+     "expected": "Value-adding",
+     "also_ok": [],
+     "got": "Value-adding",
+     "runner_up": "Defects",
+     "confidence": "medium",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "The technician 'replaces the failed part and tests the laptop', which is the repair the customer actually pays for, though the repeat-fault rate suggests it is not always done right first time."
+    },
+    {
+     "n": 9,
+     "text": "The help desk prints a daily ticket report for managers who read it on screen.",
+     "expected": "Overproduction",
+     "also_ok": [
+      "Extra-processing"
+     ],
+     "got": "Overproduction",
+     "runner_up": "Extra-processing",
+     "confidence": "medium",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "The help desk 'prints a daily ticket report for managers who read it on screen', so printing creates output nobody needs in that form."
+    },
+    {
+     "n": 10,
+     "text": "The employee waits without a loaner laptop until the repair is complete.",
+     "expected": "Waiting",
+     "also_ok": [],
+     "got": "Waiting",
+     "runner_up": "Non-utilized talent",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "The employee 'waits without a loaner laptop until the repair is complete', so the person is idle for the whole repair duration."
+    }
+   ]
+  },
+  {
+   "map": "Catering order",
+   "result": {
+    "steps": [
+     {
+      "n": 1,
+      "label": "Extra-processing",
+      "confidence": "high",
+      "rationale": "The order is 'written on paper, then typed into the system by another employee,' which is re-keying data that the customer does not pay for.",
+      "countermeasure": "Have the phone order taker enter the order directly into the system at the time of the call, eliminating the paper step and re-keying.",
+      "runner_up": "Transportation"
+     },
+     {
+      "n": 2,
+      "label": "Overproduction",
+      "confidence": "high",
+      "rationale": "The kitchen makes '50 extra sandwiches for every order just in case,' producing more than the order needs.",
+      "countermeasure": "Build to the confirmed order quantity and use a standard buffer rule based on actual historical waste and shortfall data.",
+      "runner_up": "Inventory"
+     },
+     {
+      "n": 3,
+      "label": "Motion",
+      "confidence": "high",
+      "rationale": "Cooks 'walk to a storage room at the far end of the building for each ingredient,' which is unnecessary movement of people.",
+      "countermeasure": "Relocate frequently used ingredients to a point-of-use station near the prep area, or batch-pull ingredients for the whole order at once.",
+      "runner_up": "Waiting"
+     },
+     {
+      "n": 4,
+      "label": "Waiting",
+      "confidence": "high",
+      "rationale": "'Finished trays sit on the counter for 40 minutes until the delivery driver arrives,' so completed work idles awaiting the next step.",
+      "countermeasure": "Synchronize tray completion with driver pickup times, or schedule finishing so trays are ready just before the van departs.",
+      "runner_up": "Inventory"
+     },
+     {
+      "n": 5,
+      "label": "Transportation",
+      "confidence": "high",
+      "rationale": "'Trays are moved from the kitchen to a staging room, then to the loading dock, then to the van,' which are multiple unnecessary moves of materials.",
+      "countermeasure": "Move the staging area next to the loading dock or load the van directly from the kitchen, eliminating intermediate moves.",
+      "runner_up": "Motion"
+     },
+     {
+      "n": 6,
+      "label": "Inventory",
+      "confidence": "high",
+      "rationale": "Dry goods 'are bought in six-month quantities and some expire before use,' so stock piles up beyond current need and spoils.",
+      "countermeasure": "Shift to shorter purchase cycles or min/max reorder levels tied to actual usage, with first-expired-first-out rotation.",
+      "runner_up": "Defects"
+     },
+     {
+      "n": 7,
+      "label": "Defects",
+      "confidence": "high",
+      "rationale": "'About 1 in 10 orders arrives missing an item,' which is an error requiring correction or redelivery.",
+      "countermeasure": "Add a tray-level checklist verified against the order ticket before loading, with a second-person check for high-value items.",
+      "runner_up": "Extra-processing"
+     },
+     {
+      "n": 8,
+      "label": "Non-utilized talent",
+      "confidence": "high",
+      "rationale": "'A chef with pastry training is assigned to wash dishes,' so a skilled person's expertise is not used.",
+      "countermeasure": "Assign trained chefs to menu, pastry, and quality tasks during rushes and use dishwashing support from a dedicated role.",
+      "runner_up": "Waiting"
+     },
+     {
+      "n": 9,
+      "label": "Value-adding",
+      "confidence": "high",
+      "rationale": "A cook 'assembles and garnishes the trays to the customer's order,' which is the core product the customer pays for.",
+      "countermeasure": "Protect this step with a standard assembly spec and order checklist so it is done right the first time.",
+      "runner_up": "Defects"
+     },
+     {
+      "n": 10,
+      "label": "Value-adding",
+      "confidence": "medium",
+      "rationale": "The driver 'delivers the order and sets it up at the customer's event,' which the customer values as part of the service, though delivery itself could be seen as a necessary non-value transport.",
+      "countermeasure": "Protect setup quality with a standard setup checklist and confirm the order count against the ticket at handoff.",
+      "runner_up": "Transportation"
+     }
+    ],
+    "_usage": {
+     "input_tokens": 1608,
+     "output_tokens": 1303,
+     "stop_reason": "tool_use",
+     "attempts": 1
+    }
+   },
+   "detail": [
+    {
+     "n": 1,
+     "text": "An order taken by phone is written on paper, then typed into the system by another employee.",
+     "expected": "Extra-processing",
+     "also_ok": [],
+     "got": "Extra-processing",
+     "runner_up": "Transportation",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "The order is 'written on paper, then typed into the system by another employee,' which is re-keying data that the customer does not pay for."
+    },
+    {
+     "n": 2,
+     "text": "The kitchen makes 50 extra sandwiches for every order just in case.",
+     "expected": "Overproduction",
+     "also_ok": [],
+     "got": "Overproduction",
+     "runner_up": "Inventory",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "The kitchen makes '50 extra sandwiches for every order just in case,' producing more than the order needs."
+    },
+    {
+     "n": 3,
+     "text": "Cooks walk to a storage room at the far end of the building for each ingredient.",
+     "expected": "Motion",
+     "also_ok": [],
+     "got": "Motion",
+     "runner_up": "Waiting",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "Cooks 'walk to a storage room at the far end of the building for each ingredient,' which is unnecessary movement of people."
+    },
+    {
+     "n": 4,
+     "text": "Finished trays sit on the counter for 40 minutes until the delivery driver arrives.",
+     "expected": "Waiting",
+     "also_ok": [],
+     "got": "Waiting",
+     "runner_up": "Inventory",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "'Finished trays sit on the counter for 40 minutes until the delivery driver arrives,' so completed work idles awaiting the next step."
+    },
+    {
+     "n": 5,
+     "text": "Trays are moved from the kitchen to a staging room, then to the loading dock, then to the van.",
+     "expected": "Transportation",
+     "also_ok": [],
+     "got": "Transportation",
+     "runner_up": "Motion",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "'Trays are moved from the kitchen to a staging room, then to the loading dock, then to the van,' which are multiple unnecessary moves of materials."
+    },
+    {
+     "n": 6,
+     "text": "Dry goods are bought in six-month quantities and some expire before use.",
+     "expected": "Inventory",
+     "also_ok": [],
+     "got": "Inventory",
+     "runner_up": "Defects",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "Dry goods 'are bought in six-month quantities and some expire before use,' so stock piles up beyond current need and spoils."
+    },
+    {
+     "n": 7,
+     "text": "About 1 in 10 orders arrives missing an item.",
+     "expected": "Defects",
+     "also_ok": [],
+     "got": "Defects",
+     "runner_up": "Extra-processing",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "'About 1 in 10 orders arrives missing an item,' which is an error requiring correction or redelivery."
+    },
+    {
+     "n": 8,
+     "text": "A chef with pastry training is assigned to wash dishes during catering rushes.",
+     "expected": "Non-utilized talent",
+     "also_ok": [],
+     "got": "Non-utilized talent",
+     "runner_up": "Waiting",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "'A chef with pastry training is assigned to wash dishes,' so a skilled person's expertise is not used."
+    },
+    {
+     "n": 9,
+     "text": "A cook assembles and garnishes the trays to the customer's order.",
+     "expected": "Value-adding",
+     "also_ok": [],
+     "got": "Value-adding",
+     "runner_up": "Defects",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "A cook 'assembles and garnishes the trays to the customer's order,' which is the core product the customer pays for."
+    },
+    {
+     "n": 10,
+     "text": "The driver delivers the order and sets it up at the customer's event.",
+     "expected": "Value-adding",
+     "also_ok": [],
+     "got": "Value-adding",
+     "runner_up": "Transportation",
+     "confidence": "medium",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "The driver 'delivers the order and sets it up at the customer's event,' which the customer values as part of the service, though delivery itself could be seen as a necessary non-value transport."
+    }
+   ]
+  }
+ ]
+}

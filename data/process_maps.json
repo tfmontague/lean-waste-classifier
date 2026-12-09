@@ -1,0 +1,398 @@
+{
+ "note": "Invented process maps. `label` is the answer key.",
+ "maps": [
+  {
+   "id": "checkin",
+   "name": "Patient check-in at an outpatient clinic",
+   "heldout": false,
+   "steps": [
+    {
+     "n": 1,
+     "text": "Patient waits in the lobby an average of 18 minutes until their number is called.",
+     "label": "Waiting",
+     "also_ok": []
+    },
+    {
+     "n": 2,
+     "text": "Front desk staff ask for name, date of birth, address and insurance, the same details the patient entered during online pre-registration.",
+     "label": "Extra-processing",
+     "also_ok": []
+    },
+    {
+     "n": 3,
+     "text": "Staff photocopy the insurance card even though a scan was uploaded at pre-registration.",
+     "label": "Extra-processing",
+     "also_ok": []
+    },
+    {
+     "n": 4,
+     "text": "Clipboards and pens are kept at the nurse station, so the receptionist walks to the back to get them for each patient.",
+     "label": "Motion",
+     "also_ok": []
+    },
+    {
+     "n": 5,
+     "text": "Completed paper forms are carried in batches to the records room down the hall every hour.",
+     "label": "Transportation",
+     "also_ok": [
+      "Inventory"
+     ]
+    },
+    {
+     "n": 6,
+     "text": "A medical assistant re-types the paper medical history form into the electronic record.",
+     "label": "Extra-processing",
+     "also_ok": []
+    },
+    {
+     "n": 7,
+     "text": "About 1 in 8 check-ins has the wrong insurance plan selected, which causes a claim to be rejected later.",
+     "label": "Defects",
+     "also_ok": []
+    },
+    {
+     "n": 8,
+     "text": "The clinic prints visit summaries for the whole day's schedule each morning, though most are never read.",
+     "label": "Overproduction",
+     "also_ok": []
+    },
+    {
+     "n": 9,
+     "text": "A stack of unscanned referral letters builds up in a tray until Friday.",
+     "label": "Inventory",
+     "also_ok": []
+    },
+    {
+     "n": 10,
+     "text": "Experienced medical assistants spend 20 minutes a day stapling and sorting paperwork instead of caring for patients.",
+     "label": "Non-utilized talent",
+     "also_ok": []
+    },
+    {
+     "n": 11,
+     "text": "A medical assistant takes the patient's vital signs.",
+     "label": "Value-adding",
+     "also_ok": []
+    },
+    {
+     "n": 12,
+     "text": "The patient waits in the exam room for the provider after vitals.",
+     "label": "Waiting",
+     "also_ok": []
+    },
+    {
+     "n": 13,
+     "text": "The provider examines the patient and agrees a treatment plan with them.",
+     "label": "Value-adding",
+     "also_ok": []
+    }
+   ]
+  },
+  {
+   "id": "invoice",
+   "name": "Invoice approval",
+   "heldout": false,
+   "steps": [
+    {
+     "n": 1,
+     "text": "The accounts payable clerk prints each emailed invoice to put it in a paper folder.",
+     "label": "Extra-processing",
+     "also_ok": []
+    },
+    {
+     "n": 2,
+     "text": "Printed invoices wait in the approver's in-tray for an average of 6 days.",
+     "label": "Waiting",
+     "also_ok": [
+      "Inventory"
+     ]
+    },
+    {
+     "n": 3,
+     "text": "The clerk takes invoices to the department manager's office on another floor for signature.",
+     "label": "Transportation",
+     "also_ok": [
+      "Motion"
+     ]
+    },
+    {
+     "n": 4,
+     "text": "One clerk keys the invoice into the accounting system, then a second clerk re-keys it into a spreadsheet tracker.",
+     "label": "Extra-processing",
+     "also_ok": []
+    },
+    {
+     "n": 5,
+     "text": "About 5% of invoices are paid twice because duplicates aren't caught.",
+     "label": "Defects",
+     "also_ok": []
+    },
+    {
+     "n": 6,
+     "text": "Invoices under $100 need the same three signatures as invoices over $50,000.",
+     "label": "Extra-processing",
+     "also_ok": []
+    },
+    {
+     "n": 7,
+     "text": "The clerk searches several shared folders to find the matching purchase order.",
+     "label": "Motion",
+     "also_ok": []
+    },
+    {
+     "n": 8,
+     "text": "Finance produces a 40-page weekly aging report that no one has opened in months.",
+     "label": "Overproduction",
+     "also_ok": []
+    },
+    {
+     "n": 9,
+     "text": "Over 300 approved invoices sit unpaid until the monthly payment run.",
+     "label": "Inventory",
+     "also_ok": [
+      "Waiting"
+     ]
+    },
+    {
+     "n": 10,
+     "text": "A senior accountant with audit experience spends most of her week chasing signatures by email.",
+     "label": "Non-utilized talent",
+     "also_ok": []
+    },
+    {
+     "n": 11,
+     "text": "Payment is sent to the supplier for an approved, matched invoice.",
+     "label": "Value-adding",
+     "also_ok": []
+    },
+    {
+     "n": 12,
+     "text": "An invoice with a pricing error is sent back to the supplier, who issues a corrected one.",
+     "label": "Defects",
+     "also_ok": []
+    }
+   ]
+  },
+  {
+   "id": "onboarding",
+   "name": "New-hire onboarding",
+   "heldout": false,
+   "steps": [
+    {
+     "n": 1,
+     "text": "The new hire fills in the same personal details on four separate forms.",
+     "label": "Extra-processing",
+     "also_ok": []
+    },
+    {
+     "n": 2,
+     "text": "The laptop is ordered only after the start date, so the new hire waits 3 days without equipment.",
+     "label": "Waiting",
+     "also_ok": []
+    },
+    {
+     "n": 3,
+     "text": "IT staff drive each laptop from the warehouse building to headquarters.",
+     "label": "Transportation",
+     "also_ok": []
+    },
+    {
+     "n": 4,
+     "text": "HR keeps 200 printed welcome binders in stock, and most are recycled when policies change.",
+     "label": "Overproduction",
+     "also_ok": [
+      "Inventory"
+     ]
+    },
+    {
+     "n": 5,
+     "text": "The new hire walks between three floors to get a badge, a parking pass and a photo taken.",
+     "label": "Motion",
+     "also_ok": []
+    },
+    {
+     "n": 6,
+     "text": "System access is set up with the wrong role for about 1 in 5 hires and must be redone.",
+     "label": "Defects",
+     "also_ok": []
+    },
+    {
+     "n": 7,
+     "text": "Hiring managers' request forms queue up in HR until a weekly batch review.",
+     "label": "Inventory",
+     "also_ok": [
+      "Waiting"
+     ]
+    },
+    {
+     "n": 8,
+     "text": "An engineer hired for cloud architecture spends the first two weeks doing data entry because no project is ready.",
+     "label": "Non-utilized talent",
+     "also_ok": []
+    },
+    {
+     "n": 9,
+     "text": "The manager walks the new hire through the team's goals and their first project.",
+     "label": "Value-adding",
+     "also_ok": []
+    },
+    {
+     "n": 10,
+     "text": "The new hire completes role-specific training with a mentor.",
+     "label": "Value-adding",
+     "also_ok": []
+    },
+    {
+     "n": 11,
+     "text": "Payroll asks for a bank details form that was already submitted to HR.",
+     "label": "Extra-processing",
+     "also_ok": []
+    },
+    {
+     "n": 12,
+     "text": "The new hire waits for a manager's signature before training modules unlock.",
+     "label": "Waiting",
+     "also_ok": []
+    }
+   ]
+  },
+  {
+   "id": "repair",
+   "name": "IT laptop repair request",
+   "heldout": true,
+   "steps": [
+    {
+     "n": 1,
+     "text": "The employee walks to the IT help desk on another floor to report a broken laptop because there is no online form.",
+     "label": "Motion",
+     "also_ok": []
+    },
+    {
+     "n": 2,
+     "text": "The ticket sits in an unassigned queue for 2 days.",
+     "label": "Waiting",
+     "also_ok": []
+    },
+    {
+     "n": 3,
+     "text": "A technician re-enters the employee's details from the paper ticket into the tracking system.",
+     "label": "Extra-processing",
+     "also_ok": []
+    },
+    {
+     "n": 4,
+     "text": "Every broken laptop is shipped to a central depot in another city, even for simple repairs.",
+     "label": "Transportation",
+     "also_ok": []
+    },
+    {
+     "n": 5,
+     "text": "Spare parts for every laptop model are ordered in bulk and kept for years.",
+     "label": "Inventory",
+     "also_ok": [
+      "Overproduction"
+     ]
+    },
+    {
+     "n": 6,
+     "text": "About 1 in 6 repaired laptops comes back within a week with the same fault.",
+     "label": "Defects",
+     "also_ok": []
+    },
+    {
+     "n": 7,
+     "text": "A senior network engineer spends afternoons replacing keyboards.",
+     "label": "Non-utilized talent",
+     "also_ok": []
+    },
+    {
+     "n": 8,
+     "text": "The technician replaces the failed part and tests the laptop.",
+     "label": "Value-adding",
+     "also_ok": []
+    },
+    {
+     "n": 9,
+     "text": "The help desk prints a daily ticket report for managers who read it on screen.",
+     "label": "Overproduction",
+     "also_ok": [
+      "Extra-processing"
+     ]
+    },
+    {
+     "n": 10,
+     "text": "The employee waits without a loaner laptop until the repair is complete.",
+     "label": "Waiting",
+     "also_ok": []
+    }
+   ]
+  },
+  {
+   "id": "catering",
+   "name": "Catering order",
+   "heldout": true,
+   "steps": [
+    {
+     "n": 1,
+     "text": "An order taken by phone is written on paper, then typed into the system by another employee.",
+     "label": "Extra-processing",
+     "also_ok": []
+    },
+    {
+     "n": 2,
+     "text": "The kitchen makes 50 extra sandwiches for every order just in case.",
+     "label": "Overproduction",
+     "also_ok": []
+    },
+    {
+     "n": 3,
+     "text": "Cooks walk to a storage room at the far end of the building for each ingredient.",
+     "label": "Motion",
+     "also_ok": []
+    },
+    {
+     "n": 4,
+     "text": "Finished trays sit on the counter for 40 minutes until the delivery driver arrives.",
+     "label": "Waiting",
+     "also_ok": []
+    },
+    {
+     "n": 5,
+     "text": "Trays are moved from the kitchen to a staging room, then to the loading dock, then to the van.",
+     "label": "Transportation",
+     "also_ok": []
+    },
+    {
+     "n": 6,
+     "text": "Dry goods are bought in six-month quantities and some expire before use.",
+     "label": "Inventory",
+     "also_ok": []
+    },
+    {
+     "n": 7,
+     "text": "About 1 in 10 orders arrives missing an item.",
+     "label": "Defects",
+     "also_ok": []
+    },
+    {
+     "n": 8,
+     "text": "A chef with pastry training is assigned to wash dishes during catering rushes.",
+     "label": "Non-utilized talent",
+     "also_ok": []
+    },
+    {
+     "n": 9,
+     "text": "A cook assembles and garnishes the trays to the customer's order.",
+     "label": "Value-adding",
+     "also_ok": []
+    },
+    {
+     "n": 10,
+     "text": "The driver delivers the order and sets it up at the customer's event.",
+     "label": "Value-adding",
+     "also_ok": []
+    }
+   ]
+  }
+ ]
+}

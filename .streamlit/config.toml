@@ -1,0 +1,37 @@
+# Theme follows the portfolio's design system (navy, blue to teal, amber).
+[client]
+toolbarMode = "viewer"
+
+[server]
+enableStaticServing = true
+
+[[theme.fontFaces]]
+family = "Figtree"
+url = "app/static/fonts/figtree-latin-wght-normal.woff2"
+weight = "300 900"
+
+[[theme.fontFaces]]
+family = "Jost"
+url = "app/static/fonts/jost-latin-wght-normal.woff2"
+weight = "100 900"
+
+[[theme.fontFaces]]
+family = "IBM Plex Mono"
+url = "app/static/fonts/ibm-plex-mono-latin-400-normal.woff2"
+weight = 400
+
+[theme]
+base = "dark"
+primaryColor = "#3D7BFF"
+backgroundColor = "#0B1430"
+secondaryBackgroundColor = "#13204A"
+textColor = "#F4F6FB"
+font = "Figtree"
+headingFont = "Jost"
+codeFont = "IBM Plex Mono"
+linkColor = "#2EC4B6"
+borderColor = "#22305E"
+
+[theme.sidebar]
+backgroundColor = "#0F1A36"
+secondaryBackgroundColor = "#18275A"

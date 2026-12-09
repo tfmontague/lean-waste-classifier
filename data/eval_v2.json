@@ -1,0 +1,833 @@
+{
+ "version": "v2",
+ "holdout": false,
+ "totals": {
+  "flagged_for_review": 7,
+  "misses_flagged": 0,
+  "misses": 1,
+  "steps": 37,
+  "exact": 36,
+  "acceptable": 37,
+  "exact_rate": 0.973,
+  "by_confidence": {
+   "high": {
+    "correct": 29,
+    "total": 30
+   },
+   "medium": {
+    "correct": 7,
+    "total": 7
+   },
+   "low": {
+    "correct": 0,
+    "total": 0
+   }
+  },
+  "confusions": [
+   {
+    "expected": "Overproduction",
+    "got": "Inventory",
+    "count": 1
+   }
+  ]
+ },
+ "runs": [
+  {
+   "map": "Patient check-in at an outpatient clinic",
+   "result": {
+    "steps": [
+     {
+      "n": 1,
+      "label": "Waiting",
+      "confidence": "high",
+      "rationale": "The patient sits in the lobby for an average of 18 minutes until their number is called, so the patient is idle waiting for the next step.",
+      "runner_up": "Inventory",
+      "countermeasure": "Use appointment scheduling with staggered arrival times and a real-time queue display so patients are called as the room opens."
+     },
+     {
+      "n": 2,
+      "label": "Extra-processing",
+      "confidence": "medium",
+      "rationale": "Staff re-ask for name, date of birth, address and insurance that the patient already entered during online pre-registration, which is duplicate data entry the customer does not need.",
+      "runner_up": "Defects",
+      "countermeasure": "Pull pre-registration data into the front-desk system and have staff only verify changes rather than re-collect everything."
+     },
+     {
+      "n": 3,
+      "label": "Extra-processing",
+      "confidence": "high",
+      "rationale": "Staff photocopy the insurance card even though a scan was uploaded at pre-registration, a duplicate capture that adds no value.",
+      "runner_up": "Inventory",
+      "countermeasure": "Make the uploaded scan the single source of record and stop routine photocopying unless the scan is missing or unreadable."
+     },
+     {
+      "n": 4,
+      "label": "Motion",
+      "confidence": "high",
+      "rationale": "The receptionist walks to the back to get clipboards and pens for each patient because they are kept at the nurse station.",
+      "runner_up": "Transportation",
+      "countermeasure": "Stock clipboards and pens at the front desk or in a point-of-use kit so staff do not walk to fetch them."
+     },
+     {
+      "n": 5,
+      "label": "Transportation",
+      "confidence": "high",
+      "rationale": "Completed paper forms are carried in batches to the records room down the hall every hour, moving documents between places.",
+      "runner_up": "Inventory",
+      "countermeasure": "Scan or digitise forms at the point of completion, or place a secure drop box near the work area to eliminate carrying."
+     },
+     {
+      "n": 6,
+      "label": "Extra-processing",
+      "confidence": "high",
+      "rationale": "A medical assistant re-types the paper medical history form into the electronic record, which is re-keying of information already captured on paper.",
+      "runner_up": "Transportation",
+      "countermeasure": "Have patients complete the history electronically at pre-registration or capture it directly into the EHR to remove re-typing."
+     },
+     {
+      "n": 7,
+      "label": "Defects",
+      "confidence": "high",
+      "rationale": "About 1 in 8 check-ins has the wrong insurance plan selected, which causes a claim to be rejected later, an error that requires correction.",
+      "runner_up": "Extra-processing",
+      "countermeasure": "Add a verification step using the insurance card scan and an insurance-eligibility check at check-in, with a standard checklist for plan selection."
+     },
+     {
+      "n": 8,
+      "label": "Overproduction",
+      "confidence": "high",
+      "rationale": "The clinic prints visit summaries for the whole day's schedule each morning, though most are never read, so output is made earlier and in greater quantity than needed.",
+      "runner_up": "Extra-processing",
+      "countermeasure": "Print visit summaries on demand for the patients actually seen, or send them electronically."
+     },
+     {
+      "n": 9,
+      "label": "Inventory",
+      "confidence": "high",
+      "rationale": "A stack of unscanned referral letters builds up in a tray until Friday, so information is piling up beyond what is needed now.",
+      "runner_up": "Waiting",
+      "countermeasure": "Set a daily scanning cadence or assign a clear owner so referral letters are processed the same day they arrive."
+     },
+     {
+      "n": 10,
+      "label": "Non-utilized talent",
+      "confidence": "high",
+      "rationale": "Experienced medical assistants spend 20 minutes a day stapling and sorting paperwork instead of caring for patients, so their clinical skills are not used.",
+      "runner_up": "Extra-processing",
+      "countermeasure": "Move stapling and sorting to clerical or support staff and redeploy experienced medical assistants to patient-facing clinical tasks."
+     },
+     {
+      "n": 11,
+      "label": "Value-adding",
+      "confidence": "medium",
+      "rationale": "A medical assistant takes the patient's vital signs, a clinical measurement the patient would expect and pay for, though it could be standardised further.",
+      "runner_up": "Waiting",
+      "countermeasure": "Protect this step by standardising the vitals workflow, using calibrated equipment, and capturing readings directly into the EHR."
+     },
+     {
+      "n": 12,
+      "label": "Waiting",
+      "confidence": "high",
+      "rationale": "The patient waits in the exam room for the provider after vitals, so the patient is idle until the next step begins.",
+      "runner_up": "Inventory",
+      "countermeasure": "Track provider availability and use huddles or rooming signals so the provider enters the room soon after vitals are complete."
+     },
+     {
+      "n": 13,
+      "label": "Value-adding",
+      "confidence": "high",
+      "rationale": "The provider examines the patient and agrees a treatment plan with them, the core clinical service the patient is paying for.",
+      "runner_up": "Waiting",
+      "countermeasure": "Protect this step by giving providers uninterrupted time with patients and ensuring the treatment plan is documented correctly the first time."
+     }
+    ],
+    "_usage": {
+     "input_tokens": 1743,
+     "output_tokens": 1679,
+     "stop_reason": "tool_use",
+     "attempts": 1
+    }
+   },
+   "detail": [
+    {
+     "n": 1,
+     "text": "Patient waits in the lobby an average of 18 minutes until their number is called.",
+     "expected": "Waiting",
+     "also_ok": [],
+     "got": "Waiting",
+     "runner_up": "Inventory",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "The patient sits in the lobby for an average of 18 minutes until their number is called, so the patient is idle waiting for the next step."
+    },
+    {
+     "n": 2,
+     "text": "Front desk staff ask for name, date of birth, address and insurance, the same details the patient entered during online pre-registration.",
+     "expected": "Extra-processing",
+     "also_ok": [],
+     "got": "Extra-processing",
+     "runner_up": "Defects",
+     "confidence": "medium",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "Staff re-ask for name, date of birth, address and insurance that the patient already entered during online pre-registration, which is duplicate data entry the customer does not need."
+    },
+    {
+     "n": 3,
+     "text": "Staff photocopy the insurance card even though a scan was uploaded at pre-registration.",
+     "expected": "Extra-processing",
+     "also_ok": [],
+     "got": "Extra-processing",
+     "runner_up": "Inventory",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "Staff photocopy the insurance card even though a scan was uploaded at pre-registration, a duplicate capture that adds no value."
+    },
+    {
+     "n": 4,
+     "text": "Clipboards and pens are kept at the nurse station, so the receptionist walks to the back to get them for each patient.",
+     "expected": "Motion",
+     "also_ok": [],
+     "got": "Motion",
+     "runner_up": "Transportation",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "The receptionist walks to the back to get clipboards and pens for each patient because they are kept at the nurse station."
+    },
+    {
+     "n": 5,
+     "text": "Completed paper forms are carried in batches to the records room down the hall every hour.",
+     "expected": "Transportation",
+     "also_ok": [
+      "Inventory"
+     ],
+     "got": "Transportation",
+     "runner_up": "Inventory",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "Completed paper forms are carried in batches to the records room down the hall every hour, moving documents between places."
+    },
+    {
+     "n": 6,
+     "text": "A medical assistant re-types the paper medical history form into the electronic record.",
+     "expected": "Extra-processing",
+     "also_ok": [],
+     "got": "Extra-processing",
+     "runner_up": "Transportation",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "A medical assistant re-types the paper medical history form into the electronic record, which is re-keying of information already captured on paper."
+    },
+    {
+     "n": 7,
+     "text": "About 1 in 8 check-ins has the wrong insurance plan selected, which causes a claim to be rejected later.",
+     "expected": "Defects",
+     "also_ok": [],
+     "got": "Defects",
+     "runner_up": "Extra-processing",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "About 1 in 8 check-ins has the wrong insurance plan selected, which causes a claim to be rejected later, an error that requires correction."
+    },
+    {
+     "n": 8,
+     "text": "The clinic prints visit summaries for the whole day's schedule each morning, though most are never read.",
+     "expected": "Overproduction",
+     "also_ok": [],
+     "got": "Overproduction",
+     "runner_up": "Extra-processing",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "The clinic prints visit summaries for the whole day's schedule each morning, though most are never read, so output is made earlier and in greater quantity than needed."
+    },
+    {
+     "n": 9,
+     "text": "A stack of unscanned referral letters builds up in a tray until Friday.",
+     "expected": "Inventory",
+     "also_ok": [],
+     "got": "Inventory",
+     "runner_up": "Waiting",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "A stack of unscanned referral letters builds up in a tray until Friday, so information is piling up beyond what is needed now."
+    },
+    {
+     "n": 10,
+     "text": "Experienced medical assistants spend 20 minutes a day stapling and sorting paperwork instead of caring for patients.",
+     "expected": "Non-utilized talent",
+     "also_ok": [],
+     "got": "Non-utilized talent",
+     "runner_up": "Extra-processing",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "Experienced medical assistants spend 20 minutes a day stapling and sorting paperwork instead of caring for patients, so their clinical skills are not used."
+    },
+    {
+     "n": 11,
+     "text": "A medical assistant takes the patient's vital signs.",
+     "expected": "Value-adding",
+     "also_ok": [],
+     "got": "Value-adding",
+     "runner_up": "Waiting",
+     "confidence": "medium",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "A medical assistant takes the patient's vital signs, a clinical measurement the patient would expect and pay for, though it could be standardised further."
+    },
+    {
+     "n": 12,
+     "text": "The patient waits in the exam room for the provider after vitals.",
+     "expected": "Waiting",
+     "also_ok": [],
+     "got": "Waiting",
+     "runner_up": "Inventory",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "The patient waits in the exam room for the provider after vitals, so the patient is idle until the next step begins."
+    },
+    {
+     "n": 13,
+     "text": "The provider examines the patient and agrees a treatment plan with them.",
+     "expected": "Value-adding",
+     "also_ok": [],
+     "got": "Value-adding",
+     "runner_up": "Waiting",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "The provider examines the patient and agrees a treatment plan with them, the core clinical service the patient is paying for."
+    }
+   ]
+  },
+  {
+   "map": "Invoice approval",
+   "result": {
+    "steps": [
+     {
+      "n": 1,
+      "label": "Extra-processing",
+      "confidence": "medium",
+      "runner_up": "Transportation",
+      "rationale": "Printing an emailed invoice to file it in a paper folder adds a conversion step that the customer does not need, since the digital invoice already exists.",
+      "countermeasure": "Keep invoices in the electronic workflow and route approvals digitally so printing and paper filing are eliminated."
+     },
+     {
+      "n": 2,
+      "label": "Waiting",
+      "confidence": "high",
+      "runner_up": "Inventory",
+      "rationale": "Printed invoices 'wait in the approver's in-tray for an average of 6 days', so the work sits idle until the approver acts.",
+      "countermeasure": "Set approval SLAs with electronic reminders and escalation, or pull approvals into a daily queue with a fixed review time."
+     },
+     {
+      "n": 3,
+      "label": "Transportation",
+      "confidence": "high",
+      "runner_up": "Motion",
+      "rationale": "The clerk carries invoices 'to the department manager's office on another floor', which moves documents between locations.",
+      "countermeasure": "Use electronic signature or route approvals to the manager's inbox so paper no longer travels between floors."
+     },
+     {
+      "n": 4,
+      "label": "Extra-processing",
+      "confidence": "high",
+      "runner_up": "Defects",
+      "rationale": "'A second clerk re-keys it into a spreadsheet tracker' duplicates data entry that the accounting system already holds.",
+      "countermeasure": "Generate the tracker automatically from the accounting system or eliminate the spreadsheet so invoice data is entered once."
+     },
+     {
+      "n": 5,
+      "label": "Defects",
+      "confidence": "high",
+      "runner_up": "Extra-processing",
+      "rationale": "'About 5% of invoices are paid twice because duplicates aren't caught', which is an error that requires correction and recovery.",
+      "countermeasure": "Add a system duplicate-check on supplier number, invoice number and amount before payment release, and recover overpayments."
+     },
+     {
+      "n": 6,
+      "label": "Extra-processing",
+      "confidence": "medium",
+      "runner_up": "Waiting",
+      "rationale": "Requiring 'the same three signatures' for a $100 invoice as for a $50,000 invoice adds approvals the risk level does not justify.",
+      "countermeasure": "Introduce tiered approval thresholds so low-value invoices need fewer or no signatures."
+     },
+     {
+      "n": 7,
+      "label": "Motion",
+      "confidence": "high",
+      "runner_up": "Waiting",
+      "rationale": "The clerk 'searches several shared folders to find the matching purchase order', which is people walking or navigating to locate information.",
+      "countermeasure": "Link invoices to purchase orders in one system with a unique PO number and standard filing structure so matching is a single lookup."
+     },
+     {
+      "n": 8,
+      "label": "Overproduction",
+      "confidence": "high",
+      "runner_up": "Inventory",
+      "rationale": "A '40-page weekly aging report that no one has opened in months' is produced more often and in greater volume than anyone uses.",
+      "countermeasure": "Stop producing the report, or ask users what decision they need and produce a short exception-based report on demand."
+     },
+     {
+      "n": 9,
+      "label": "Inventory",
+      "confidence": "high",
+      "runner_up": "Waiting",
+      "rationale": "'Over 300 approved invoices sit unpaid until the monthly payment run', so approved work piles up beyond what is needed now.",
+      "countermeasure": "Move to more frequent payment runs (e.g., weekly or twice-weekly) or pay on due date to reduce the queue."
+     },
+     {
+      "n": 10,
+      "label": "Non-utilized talent",
+      "confidence": "high",
+      "runner_up": "Motion",
+      "rationale": "A 'senior accountant with audit experience spends most of her week chasing signatures by email', so her skills are not used for higher-value analysis.",
+      "countermeasure": "Assign signature chasing to an admin or automated reminders and redeploy the accountant to audit, control and exception review."
+     },
+     {
+      "n": 11,
+      "label": "Value-adding",
+      "confidence": "high",
+      "runner_up": "Waiting",
+      "rationale": "Paying the supplier for an 'approved, matched invoice' is the outcome the supplier expects and the customer pays for, done correctly.",
+      "countermeasure": "Protect this step by keeping the match-and-approve controls in place and paying on agreed terms to avoid late payment."
+     },
+     {
+      "n": 12,
+      "label": "Defects",
+      "confidence": "high",
+      "runner_up": "Extra-processing",
+      "rationale": "An 'invoice with a pricing error is sent back to the supplier, who issues a corrected one', which is rework caused by an upstream error.",
+      "countermeasure": "Validate pricing against the PO and contract at receipt and work with suppliers to fix pricing at source."
+     }
+    ],
+    "_usage": {
+     "input_tokens": 1690,
+     "output_tokens": 1532,
+     "stop_reason": "tool_use",
+     "attempts": 1
+    }
+   },
+   "detail": [
+    {
+     "n": 1,
+     "text": "The accounts payable clerk prints each emailed invoice to put it in a paper folder.",
+     "expected": "Extra-processing",
+     "also_ok": [],
+     "got": "Extra-processing",
+     "runner_up": "Transportation",
+     "confidence": "medium",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "Printing an emailed invoice to file it in a paper folder adds a conversion step that the customer does not need, since the digital invoice already exists."
+    },
+    {
+     "n": 2,
+     "text": "Printed invoices wait in the approver's in-tray for an average of 6 days.",
+     "expected": "Waiting",
+     "also_ok": [
+      "Inventory"
+     ],
+     "got": "Waiting",
+     "runner_up": "Inventory",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "Printed invoices 'wait in the approver's in-tray for an average of 6 days', so the work sits idle until the approver acts."
+    },
+    {
+     "n": 3,
+     "text": "The clerk takes invoices to the department manager's office on another floor for signature.",
+     "expected": "Transportation",
+     "also_ok": [
+      "Motion"
+     ],
+     "got": "Transportation",
+     "runner_up": "Motion",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "The clerk carries invoices 'to the department manager's office on another floor', which moves documents between locations."
+    },
+    {
+     "n": 4,
+     "text": "One clerk keys the invoice into the accounting system, then a second clerk re-keys it into a spreadsheet tracker.",
+     "expected": "Extra-processing",
+     "also_ok": [],
+     "got": "Extra-processing",
+     "runner_up": "Defects",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "'A second clerk re-keys it into a spreadsheet tracker' duplicates data entry that the accounting system already holds."
+    },
+    {
+     "n": 5,
+     "text": "About 5% of invoices are paid twice because duplicates aren't caught.",
+     "expected": "Defects",
+     "also_ok": [],
+     "got": "Defects",
+     "runner_up": "Extra-processing",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "'About 5% of invoices are paid twice because duplicates aren't caught', which is an error that requires correction and recovery."
+    },
+    {
+     "n": 6,
+     "text": "Invoices under $100 need the same three signatures as invoices over $50,000.",
+     "expected": "Extra-processing",
+     "also_ok": [],
+     "got": "Extra-processing",
+     "runner_up": "Waiting",
+     "confidence": "medium",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "Requiring 'the same three signatures' for a $100 invoice as for a $50,000 invoice adds approvals the risk level does not justify."
+    },
+    {
+     "n": 7,
+     "text": "The clerk searches several shared folders to find the matching purchase order.",
+     "expected": "Motion",
+     "also_ok": [],
+     "got": "Motion",
+     "runner_up": "Waiting",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "The clerk 'searches several shared folders to find the matching purchase order', which is people walking or navigating to locate information."
+    },
+    {
+     "n": 8,
+     "text": "Finance produces a 40-page weekly aging report that no one has opened in months.",
+     "expected": "Overproduction",
+     "also_ok": [],
+     "got": "Overproduction",
+     "runner_up": "Inventory",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "A '40-page weekly aging report that no one has opened in months' is produced more often and in greater volume than anyone uses."
+    },
+    {
+     "n": 9,
+     "text": "Over 300 approved invoices sit unpaid until the monthly payment run.",
+     "expected": "Inventory",
+     "also_ok": [
+      "Waiting"
+     ],
+     "got": "Inventory",
+     "runner_up": "Waiting",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "'Over 300 approved invoices sit unpaid until the monthly payment run', so approved work piles up beyond what is needed now."
+    },
+    {
+     "n": 10,
+     "text": "A senior accountant with audit experience spends most of her week chasing signatures by email.",
+     "expected": "Non-utilized talent",
+     "also_ok": [],
+     "got": "Non-utilized talent",
+     "runner_up": "Motion",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "A 'senior accountant with audit experience spends most of her week chasing signatures by email', so her skills are not used for higher-value analysis."
+    },
+    {
+     "n": 11,
+     "text": "Payment is sent to the supplier for an approved, matched invoice.",
+     "expected": "Value-adding",
+     "also_ok": [],
+     "got": "Value-adding",
+     "runner_up": "Waiting",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "Paying the supplier for an 'approved, matched invoice' is the outcome the supplier expects and the customer pays for, done correctly."
+    },
+    {
+     "n": 12,
+     "text": "An invoice with a pricing error is sent back to the supplier, who issues a corrected one.",
+     "expected": "Defects",
+     "also_ok": [],
+     "got": "Defects",
+     "runner_up": "Extra-processing",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "An 'invoice with a pricing error is sent back to the supplier, who issues a corrected one', which is rework caused by an upstream error."
+    }
+   ]
+  },
+  {
+   "map": "New-hire onboarding",
+   "result": {
+    "steps": [
+     {
+      "n": 1,
+      "label": "Extra-processing",
+      "confidence": "high",
+      "rationale": "Filling in 'the same personal details on four separate forms' is duplicate data entry the customer does not need.",
+      "runner_up": "Motion",
+      "countermeasure": "Capture personal details once in a single digital onboarding form and reuse the data across HR, payroll and IT forms."
+     },
+     {
+      "n": 2,
+      "label": "Waiting",
+      "confidence": "high",
+      "rationale": "The new hire 'waits 3 days without equipment' because the laptop is ordered only after the start date.",
+      "runner_up": "Inventory",
+      "countermeasure": "Trigger the laptop order as soon as the offer is accepted so equipment is ready on day one."
+     },
+     {
+      "n": 3,
+      "label": "Transportation",
+      "confidence": "high",
+      "rationale": "IT staff 'drive each laptop from the warehouse building to headquarters', moving material between sites.",
+      "runner_up": "Motion",
+      "countermeasure": "Stage laptops at the headquarters location or deliver them directly to the new hire's start site to remove the cross-building trip."
+     },
+     {
+      "n": 4,
+      "label": "Inventory",
+      "confidence": "high",
+      "rationale": "HR 'keeps 200 printed welcome binders in stock' and 'most are recycled when policies change', so material piles up beyond what is needed.",
+      "runner_up": "Overproduction",
+      "countermeasure": "Print binders on demand or move to a digital welcome pack with a small buffer of printed copies."
+     },
+     {
+      "n": 5,
+      "label": "Motion",
+      "confidence": "high",
+      "rationale": "The new hire 'walks between three floors to get a badge, a parking pass and a photo taken', which is unnecessary movement of a person.",
+      "runner_up": "Waiting",
+      "countermeasure": "Consolidate badge, parking pass and photo into one station or single visit on arrival day."
+     },
+     {
+      "n": 6,
+      "label": "Defects",
+      "confidence": "high",
+      "rationale": "System access 'is set up with the wrong role for about 1 in 5 hires and must be redone', which is rework from an error.",
+      "runner_up": "Extra-processing",
+      "countermeasure": "Use role-based access templates tied to the approved job profile and add a verification check before access is granted."
+     },
+     {
+      "n": 7,
+      "label": "Inventory",
+      "confidence": "medium",
+      "rationale": "Hiring managers' request forms 'queue up in HR until a weekly batch review', so information piles up before the next step.",
+      "runner_up": "Waiting",
+      "countermeasure": "Route request forms to HR electronically with a daily review or pull-based queue so they are processed when received."
+     },
+     {
+      "n": 8,
+      "label": "Non-utilized talent",
+      "confidence": "high",
+      "rationale": "An engineer 'hired for cloud architecture spends the first two weeks doing data entry because no project is ready', so specialist skills go unused.",
+      "runner_up": "Waiting",
+      "countermeasure": "Prepare a starter architecture or design task before the start date so the engineer applies their cloud skills from week one."
+     },
+     {
+      "n": 9,
+      "label": "Value-adding",
+      "confidence": "high",
+      "rationale": "The manager walks the new hire 'through the team's goals and their first project', direct onboarding the new hire benefits from.",
+      "runner_up": "Waiting",
+      "countermeasure": "Protect this session with a standard agenda and a scheduled time slot so it is not bumped by other work."
+     },
+     {
+      "n": 10,
+      "label": "Value-adding",
+      "confidence": "high",
+      "rationale": "Role-specific training 'with a mentor' builds the job capability the new hire needs and the customer pays for.",
+      "runner_up": "Non-utilized talent",
+      "countermeasure": "Keep mentor time protected in calendars and give the mentor a clear training plan with milestones."
+     },
+     {
+      "n": 11,
+      "label": "Extra-processing",
+      "confidence": "medium",
+      "rationale": "Payroll asks for a bank details form 'that was already submitted to HR', a duplicate approval or data request.",
+      "runner_up": "Transportation",
+      "countermeasure": "Share the HR-submitted bank details with payroll electronically so the new hire does not resubmit them."
+     },
+     {
+      "n": 12,
+      "label": "Waiting",
+      "confidence": "medium",
+      "rationale": "The new hire 'waits for a manager's signature before training modules unlock', so the person is idle until approval arrives.",
+      "runner_up": "Extra-processing",
+      "countermeasure": "Pre-approve standard training modules at hire or set an approval SLA so modules unlock automatically on day one."
+     }
+    ],
+    "_usage": {
+     "input_tokens": 1671,
+     "output_tokens": 1452,
+     "stop_reason": "tool_use",
+     "attempts": 1
+    }
+   },
+   "detail": [
+    {
+     "n": 1,
+     "text": "The new hire fills in the same personal details on four separate forms.",
+     "expected": "Extra-processing",
+     "also_ok": [],
+     "got": "Extra-processing",
+     "runner_up": "Motion",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "Filling in 'the same personal details on four separate forms' is duplicate data entry the customer does not need."
+    },
+    {
+     "n": 2,
+     "text": "The laptop is ordered only after the start date, so the new hire waits 3 days without equipment.",
+     "expected": "Waiting",
+     "also_ok": [],
+     "got": "Waiting",
+     "runner_up": "Inventory",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "The new hire 'waits 3 days without equipment' because the laptop is ordered only after the start date."
+    },
+    {
+     "n": 3,
+     "text": "IT staff drive each laptop from the warehouse building to headquarters.",
+     "expected": "Transportation",
+     "also_ok": [],
+     "got": "Transportation",
+     "runner_up": "Motion",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "IT staff 'drive each laptop from the warehouse building to headquarters', moving material between sites."
+    },
+    {
+     "n": 4,
+     "text": "HR keeps 200 printed welcome binders in stock, and most are recycled when policies change.",
+     "expected": "Overproduction",
+     "also_ok": [
+      "Inventory"
+     ],
+     "got": "Inventory",
+     "runner_up": "Overproduction",
+     "confidence": "high",
+     "exact": false,
+     "acceptable": true,
+     "rationale": "HR 'keeps 200 printed welcome binders in stock' and 'most are recycled when policies change', so material piles up beyond what is needed."
+    },
+    {
+     "n": 5,
+     "text": "The new hire walks between three floors to get a badge, a parking pass and a photo taken.",
+     "expected": "Motion",
+     "also_ok": [],
+     "got": "Motion",
+     "runner_up": "Waiting",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "The new hire 'walks between three floors to get a badge, a parking pass and a photo taken', which is unnecessary movement of a person."
+    },
+    {
+     "n": 6,
+     "text": "System access is set up with the wrong role for about 1 in 5 hires and must be redone.",
+     "expected": "Defects",
+     "also_ok": [],
+     "got": "Defects",
+     "runner_up": "Extra-processing",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "System access 'is set up with the wrong role for about 1 in 5 hires and must be redone', which is rework from an error."
+    },
+    {
+     "n": 7,
+     "text": "Hiring managers' request forms queue up in HR until a weekly batch review.",
+     "expected": "Inventory",
+     "also_ok": [
+      "Waiting"
+     ],
+     "got": "Inventory",
+     "runner_up": "Waiting",
+     "confidence": "medium",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "Hiring managers' request forms 'queue up in HR until a weekly batch review', so information piles up before the next step."
+    },
+    {
+     "n": 8,
+     "text": "An engineer hired for cloud architecture spends the first two weeks doing data entry because no project is ready.",
+     "expected": "Non-utilized talent",
+     "also_ok": [],
+     "got": "Non-utilized talent",
+     "runner_up": "Waiting",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "An engineer 'hired for cloud architecture spends the first two weeks doing data entry because no project is ready', so specialist skills go unused."
+    },
+    {
+     "n": 9,
+     "text": "The manager walks the new hire through the team's goals and their first project.",
+     "expected": "Value-adding",
+     "also_ok": [],
+     "got": "Value-adding",
+     "runner_up": "Waiting",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "The manager walks the new hire 'through the team's goals and their first project', direct onboarding the new hire benefits from."
+    },
+    {
+     "n": 10,
+     "text": "The new hire completes role-specific training with a mentor.",
+     "expected": "Value-adding",
+     "also_ok": [],
+     "got": "Value-adding",
+     "runner_up": "Non-utilized talent",
+     "confidence": "high",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "Role-specific training 'with a mentor' builds the job capability the new hire needs and the customer pays for."
+    },
+    {
+     "n": 11,
+     "text": "Payroll asks for a bank details form that was already submitted to HR.",
+     "expected": "Extra-processing",
+     "also_ok": [],
+     "got": "Extra-processing",
+     "runner_up": "Transportation",
+     "confidence": "medium",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "Payroll asks for a bank details form 'that was already submitted to HR', a duplicate approval or data request."
+    },
+    {
+     "n": 12,
+     "text": "The new hire waits for a manager's signature before training modules unlock.",
+     "expected": "Waiting",
+     "also_ok": [],
+     "got": "Waiting",
+     "runner_up": "Extra-processing",
+     "confidence": "medium",
+     "exact": true,
+     "acceptable": true,
+     "rationale": "The new hire 'waits for a manager's signature before training modules unlock', so the person is idle until approval arrives."
+    }
+   ]
+  }
+ ]
+}

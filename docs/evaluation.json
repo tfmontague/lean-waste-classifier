@@ -1,0 +1,45 @@
+{
+ "note": "Evaluation results on invented process maps. Exact match against the answer key; 'acceptable' also counts a defensible second label. Single run per version.",
+ "runs": [
+  {
+   "run": "v1, original 3 maps",
+   "steps": 37,
+   "exact": 34,
+   "acceptable": 36,
+   "flagged": 6,
+   "misses": 3,
+   "misses_flagged": 2,
+   "low_used": 0
+  },
+  {
+   "run": "v2, original 3 maps",
+   "steps": 37,
+   "exact": 36,
+   "acceptable": 37,
+   "flagged": 7,
+   "misses": 1,
+   "misses_flagged": 0,
+   "low_used": 0
+  },
+  {
+   "run": "v1, 2 held-out maps",
+   "steps": 20,
+   "exact": 19,
+   "acceptable": 20,
+   "flagged": 3,
+   "misses": 1,
+   "misses_flagged": 1,
+   "low_used": 1
+  },
+  {
+   "run": "v2, 2 held-out maps",
+   "steps": 20,
+   "exact": 20,
+   "acceptable": 20,
+   "flagged": 3,
+   "misses": 0,
+   "misses_flagged": 0,
+   "low_used": 0
+  }
+ ]
+}
