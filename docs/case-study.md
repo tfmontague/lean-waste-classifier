@@ -141,7 +141,7 @@ flowchart LR
 | --- | --- | --- |
 | North star | Session time before future-state design starts | Under 20% (from about half; estimate) |
 | Adoption | Kaizen events starting from an analyzed map | 50% in pilot |
-| AI quality | Held-out labels / pasted lists exact / inputs passing guardrails | ≥ 90% / 100% / rising (now 100%, 100%, 5 of 7; evaluation) |
+| AI quality | Held-out labels / pasted lists exact / inputs passing guardrails | ≥ 90% / 100% / rising (now about 94% over 3 runs, 100%, 5 of 7; evaluation) |
 | Guardrail | Value-adding steps removed; accept rate | 0; above 50% |
 
 **Experiment:** alternate Kaizen events with and without the analyzer for a quarter, timing each phase. No real-world results yet; all numbers are evaluations on invented processes.
