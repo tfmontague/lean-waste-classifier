@@ -189,7 +189,7 @@ Model card: see the Responsible AI Evaluation Kit.
 
 ## How I used AI to build this
 
-- **Stages:** Claude drafted the maps, sample uploads, prompts, checks and app; I set the scope, the label definitions and the guardrail rules, and reviewed every output. [Peppa: confirm you reviewed the 57 labels in `data/make_process_maps.py`, or adjust this line.]
+- **Stages:** Claude drafted the maps, sample uploads, prompts, checks and app; I set the scope, the label definitions and the guardrail rules, and reviewed every output. As a Lean Six Sigma Black Belt, I reviewed all 57 answer-key labels myself.
 - **A prompt line that held:** "Never remove or combine away a Value-adding step. You may simplify it." Zero value-adding steps were removed in every run.
 - **Where I overrode AI:** the model kept reordering pasted steps into what it judged a more logical sequence. I took that job away from it and kept the list in code.
 - **Time:** about 6 hours across both versions (estimate), versus an estimated 3 days without AI.
