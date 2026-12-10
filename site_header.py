@@ -19,10 +19,10 @@ _HTML = f"""
 @media (max-width: 640px) {{ .pf-nav .pf-hide {{ display:none; }} .pf-nav {{ gap:14px; }} .pf-brand {{ font-size:1.05rem; }} }}
 </style>
 <div class="pf-header">
-  <a class="pf-brand" href="{SITE}/" target="_top"><span class="pf-mark">TM</span>Topaz Montague</a>
+  <a class="pf-brand" href="{SITE}/" target="_blank" rel="noopener"><span class="pf-mark">TM</span>Topaz Montague</a>
   <nav class="pf-nav">
-    <a class="pf-hide" href="{SITE}/" target="_top">About</a>
-    <a href="{SITE}/projects.html" target="_top">Projects</a>
+    <a class="pf-hide" href="{SITE}/" target="_blank" rel="noopener">About</a>
+    <a href="{SITE}/projects.html" target="_blank" rel="noopener">Projects</a>
     <a class="pf-hide" href="https://www.linkedin.com/in/topaz-montague/" target="_blank" rel="noopener">LinkedIn</a>
     <a class="pf-btn" href="{SITE}/assets/Topaz-Montague-Resume.pdf" target="_blank" rel="noopener">Resume</a>
   </nav>
