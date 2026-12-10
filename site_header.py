@@ -14,7 +14,7 @@ _HTML = f"""
 .pf-nav {{ display:flex; align-items:center; gap:24px; }}
 .pf-nav a {{ color:#B8C4E0 !important; text-decoration:none !important; font-size:15px; }}
 .pf-nav a:hover {{ color:#F4F6FB !important; }}
-.pf-nav a.pf-btn {{ background:#3D7BFF; color:#fff !important; padding:7px 16px; border-radius:8px; font-weight:600; }}
+.pf-nav a.pf-btn {{ background:#2F66E6; color:#fff !important; padding:7px 16px; border-radius:8px; font-weight:600; }}
 .pf-brand {{ white-space:nowrap; }}
 @media (max-width: 640px) {{ .pf-nav .pf-hide {{ display:none; }} .pf-nav {{ gap:14px; }} .pf-brand {{ font-size:1.05rem; }} }}
 </style>
