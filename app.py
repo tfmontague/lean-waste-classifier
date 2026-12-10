@@ -25,6 +25,8 @@ HERE = Path(__file__).parent
 ACTION_WORD = {"keep": "Keep", "remove": "Remove", "simplify": "Simplify", "automate": "Automate",
                "combine": "Combine", "move": "Move to another role"}
 
+from site_header import site_header  # noqa: E402
+
 st.set_page_config(page_title="Lean Waste Analyzer", page_icon=str(Path(__file__).parent / "static" / "favicon.png"), layout="wide")
 
 
@@ -194,6 +196,7 @@ def run(key: str, steps: list, ai_labels: list, proposal: dict | None, source_pr
 
 
 # ---------- layout ----------
+site_header()
 st.caption(DISCLAIMER)
 st.title("Lean Waste Analyzer")
 st.write("Paste the steps of a current-state process, or upload a document or a picture of the process map. "
