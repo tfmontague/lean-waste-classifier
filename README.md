@@ -7,7 +7,7 @@ From current state to future state, with a Lean expert deciding at every step. P
 | | |
 | --- | --- |
 | **AI technique** | Multimodal extraction, LLM classification and LLM redesign, each with expert review |
-| **Demo** | Instant demo on the [portfolio](https://portfolio.lean6.org/projects.html) · Streamlit app (demo + capped live mode) |
+| **Demo** | [Live app](https://portfolio.lean6.org/app/lean-waste-analyzer/) on the portfolio (saved results, never sleeps) · [Streamlit app](https://lean-waste-classifier.streamlit.app/) to run your own process (capped live mode) |
 | **Case study** | [docs/case-study.md](docs/case-study.md) |
 | **PRD** | [docs/prd.md](docs/prd.md) |
 

@@ -8,7 +8,7 @@
 | **Timeline** | December 2026, about one day |
 | **AI technique** | Multimodal extraction, LLM classification and LLM redesign, each with expert review |
 | **Tools** | Claude Haiku 5.5, Python, Streamlit, SVG |
-| **Links** | [Try it](https://portfolio.lean6.org/projects/lean-waste-classifier-demo.html) · [Live app](https://lean-waste-classifier.streamlit.app/) · [PRD](prd.md) · [Code](https://github.com/tfmontague/lean-waste-classifier) · [Full case study](https://github.com/tfmontague/lean-waste-classifier/blob/main/docs/case-study.md) |
+| **Links** | [Live app](https://portfolio.lean6.org/app/lean-waste-analyzer/) · [PRD](prd.md) · [Code](https://github.com/tfmontague/lean-waste-classifier) · [Full case study](https://github.com/tfmontague/lean-waste-classifier/blob/main/docs/case-study.md) |
 
 > Independent portfolio project built with synthetic data. Not affiliated with or endorsed by any employer or client.
 

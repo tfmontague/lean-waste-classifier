@@ -203,7 +203,7 @@ st.write("Paste the steps of a current-state process, or upload a document or a 
          "The app draws the flow, finds the waste in each step and proposes a future state. "
          "You decide: override any label and accept or reject every change.")
 
-mode = st.radio("Mode", ["Demo: example processes", "Live: analyze your own process"],
+mode = st.radio("Mode", ["Demo: example processes", "Live: analyze your own process"], index=1,
                 horizontal=True, label_visibility="collapsed")
 
 if mode.startswith("Demo"):

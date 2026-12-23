@@ -22,9 +22,10 @@ MAX_TEXT_CHARS = 4000
 MAX_FILE_BYTES = 5_000_000
 ACTIONS = ["keep", "remove", "simplify", "automate", "combine", "move"]
 WASTE_COLORS = {
-    "Defects": "#F4B4B4", "Overproduction": "#F9D29C", "Waiting": "#FBE59B", "Non-utilized talent": "#D9C7F2",
-    "Transportation": "#BFD7FF", "Inventory": "#C8E6C9", "Motion": "#B8E8F0", "Extra-processing": "#F7C6E0",
-    "Value-adding": "#2EC4B6",
+    # Light tints of the portfolio palette (#0F9ED5, #918EF4, #2EC4B6, #6F9CEB, #306BAC); text stays navy on all of them.
+    "Defects": "#CFEAF7", "Overproduction": "#DCDBFC", "Waiting": "#D3F3F0", "Non-utilized talent": "#E8E7FD",
+    "Transportation": "#D6E4F5", "Inventory": "#C2E3F5", "Motion": "#E3EBFB", "Extra-processing": "#D9E6FB",
+    "Value-adding": "#98B9F2",
 }
 
 # ---------- 1. extraction ----------
@@ -341,7 +342,7 @@ def mermaid(seq: list, labels: dict | None = None, future: bool = False) -> str:
         txtcol = "#081026"
         lines.append(f"  classDef {cls} fill:{col},stroke:#081026,color:{txtcol}")
     lines.append("  classDef kept fill:#E8ECF6,stroke:#8492B8,color:#081026")
-    lines.append("  classDef changed fill:#BFD7FF,stroke:#2F66E6,color:#081026")
+    lines.append("  classDef changed fill:#DCDBFC,stroke:#918EF4,color:#081026")
     lines.append("  classDef added fill:#2EC4B6,stroke:#1A8F86,color:#081026")
     for i, s in enumerate(seq):
         if future:
@@ -356,7 +357,7 @@ def mermaid(seq: list, labels: dict | None = None, future: bool = False) -> str:
 
 # ---------- 7. horizontal swimlane (SVG) ----------
 STATUS_FILL = {"kept": "#E8ECF6", "new": "#2EC4B6"}   # anything else = changed
-CHANGED_FILL = "#BFD7FF"
+CHANGED_FILL = "#DCDBFC"
 
 
 def _x(s: str) -> str:
@@ -388,17 +389,17 @@ def swimlane_svg(seq: list, labels: dict | None = None, future: bool = False) ->
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
            f'font-family="Figtree, Helvetica, Arial, sans-serif" role="img" aria-label="Swimlane process map">',
            '<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
-           'orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8492B8"/></marker></defs>',
+           'orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0F9ED5"/></marker></defs>',
            f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="12" fill="#fff" stroke="#E3E8F2"/>']
     for r, role in enumerate(roles):
         y = r * LANE_H
         if r % 2:
-            out.append(f'<rect x="1" y="{y}" width="{W - 2}" height="{LANE_H}" fill="#F7F9FD"/>')
+            out.append(f'<rect x="1" y="{y}" width="{W - 2}" height="{LANE_H}" fill="#F2F5FC"/>')
         if r:
             out.append(f'<line x1="1" y1="{y}" x2="{W - 1}" y2="{y}" stroke="#E3E8F2"/>')
         for k, ln in enumerate(_wrap(role.upper(), 17, 3)):
             out.append(f'<text x="14" y="{y + LANE_H / 2 + 4 + (k - 0.5 * (len(_wrap(role.upper(), 17, 3)) - 1)) * 14}" '
-                       f'font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1" fill="#2F66E6">{_x(ln)}</text>')
+                       f'font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1" fill="#306BAC">{_x(ln)}</text>')
     out.append(f'<line x1="{LANE_LABEL}" y1="1" x2="{LANE_LABEL}" y2="{H - 1}" stroke="#E3E8F2"/>')
 
     pos = []
@@ -412,10 +413,10 @@ def swimlane_svg(seq: list, labels: dict | None = None, future: bool = False) ->
         (x1, y1), (x2, y2) = pos[i], pos[i + 1]
         a, b = (x1 + BW, y1 + BH / 2), (x2, y2 + BH / 2)
         if a[1] == b[1]:
-            out.append(f'<line x1="{a[0]}" y1="{a[1]}" x2="{b[0] - 1}" y2="{b[1]}" stroke="#8492B8" stroke-width="1.4" marker-end="url(#arr)"/>')
+            out.append(f'<line x1="{a[0]}" y1="{a[1]}" x2="{b[0] - 1}" y2="{b[1]}" stroke="#0F9ED5" stroke-width="1.6" marker-end="url(#arr)"/>')
         else:
             xm = a[0] + (COL - BW) / 2
-            out.append(f'<path d="M{a[0]},{a[1]} H{xm} V{b[1]} H{b[0] - 1}" fill="none" stroke="#8492B8" stroke-width="1.4" '
+            out.append(f'<path d="M{a[0]},{a[1]} H{xm} V{b[1]} H{b[0] - 1}" fill="none" stroke="#0F9ED5" stroke-width="1.6" '
                        f'stroke-dasharray="4 3" marker-end="url(#arr)"/>')
     for i, s in enumerate(seq):
         x, y = pos[i]
@@ -428,7 +429,7 @@ def swimlane_svg(seq: list, labels: dict | None = None, future: bool = False) ->
             lab = (labels or {}).get(s.get("n"), "")
             fill = WASTE_COLORS.get(lab, "#fff")
             note = lab
-            note_col = "#B7791F" if lab == "Waiting" else "#5B6785"
+            note_col = "#0A6F96" if lab == "Waiting" else "#5B6785"
         stroke = "#5B6785"
         if s.get("kind") == "decision":
             c = 12

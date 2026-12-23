@@ -1,4 +1,4 @@
-# Theme follows the portfolio's design system (navy, blue to teal, amber).
+# Theme follows the portfolio's app design: navy with slate cards; accents #306BAC, #0F9ED5, #918EF4, #2EC4B6.
 [client]
 toolbarMode = "viewer"
 
@@ -22,16 +22,16 @@ weight = 400
 
 [theme]
 base = "dark"
-primaryColor = "#3D7BFF"
-backgroundColor = "#0B1430"
-secondaryBackgroundColor = "#13204A"
+primaryColor = "#306BAC"
+backgroundColor = "#081026"
+secondaryBackgroundColor = "#151C33"
 textColor = "#F4F6FB"
 font = "Figtree"
 headingFont = "Jost"
 codeFont = "IBM Plex Mono"
-linkColor = "#2EC4B6"
-borderColor = "#22305E"
+linkColor = "#98B9F2"
+borderColor = "#2A3454"
 
 [theme.sidebar]
-backgroundColor = "#0F1A36"
-secondaryBackgroundColor = "#18275A"
+backgroundColor = "#0B1430"
+secondaryBackgroundColor = "#1C2440"
